@@ -1,80 +1,4 @@
 /* ============================================
-   PARTICLE CANVAS BACKGROUND
-   ============================================ */
-const canvas = document.getElementById('bg-canvas');
-const ctx    = canvas.getContext('2d');
-
-let W, H, particles = [];
-
-const COLORS = ['#00ffa3', '#00d4ff', '#a855f7'];
-
-function resize() {
-  W = canvas.width  = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-}
-resize();
-window.addEventListener('resize', resize);
-
-function randomColor() {
-  return COLORS[Math.floor(Math.random() * COLORS.length)];
-}
-
-function createParticle() {
-  return {
-    x: Math.random() * W,
-    y: Math.random() * H,
-    r: Math.random() * 1.5 + 0.3,
-    dx: (Math.random() - 0.5) * 0.4,
-    dy: (Math.random() - 0.5) * 0.4,
-    color: randomColor(),
-    alpha: Math.random() * 0.6 + 0.2,
-  };
-}
-
-for (let i = 0; i < 120; i++) particles.push(createParticle());
-
-function drawParticles() {
-  ctx.clearRect(0, 0, W, H);
-
-  for (let i = 0; i < particles.length; i++) {
-    const p = particles[i];
-    p.x += p.dx;
-    p.y += p.dy;
-
-    if (p.x < 0 || p.x > W) p.dx *= -1;
-    if (p.y < 0 || p.y > H) p.dy *= -1;
-
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = p.color;
-    ctx.globalAlpha = p.alpha;
-    ctx.fill();
-  }
-
-  /* draw connecting lines between nearby particles */
-  ctx.globalAlpha = 1;
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx = particles[i].x - particles[j].x;
-      const dy = particles[i].y - particles[j].y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 100) {
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.strokeStyle = particles[i].color;
-        ctx.globalAlpha = (1 - dist / 100) * 0.15;
-        ctx.lineWidth = 0.5;
-        ctx.stroke();
-      }
-    }
-  }
-  ctx.globalAlpha = 1;
-  requestAnimationFrame(drawParticles);
-}
-drawParticles();
-
-/* ============================================
    NAVBAR — shrink on scroll + active link
    ============================================ */
 const navbar   = document.getElementById('navbar');
@@ -157,7 +81,7 @@ if ('IntersectionObserver' in window) {
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 50);
   highlightNav();
-});
+}, { passive: true });
 
 function highlightNav() {
   let current = '';
@@ -170,6 +94,7 @@ function highlightNav() {
     a.classList.toggle('active', ids.includes(current));
   });
 }
+highlightNav();
 
 /* ============================================
    CV PICKER
@@ -214,46 +139,67 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     const target = document.querySelector(a.getAttribute('href'));
     if (!target) return;
     e.preventDefault();
-    const navH = document.getElementById('navbar')?.offsetHeight || 70;
+    const navH = (document.getElementById('toolbar')?.offsetHeight || 0) + 16;
     const top = target.getBoundingClientRect().top + window.scrollY - navH;
     window.scrollTo({ top, behavior: 'smooth' });
   });
 });
 
 /* ============================================
-   TYPEWRITER EFFECT
+   HERO SLIDESHOW — cross-fades the featured game art
    ============================================ */
-const lines = [
-  'Game Programmer',
-  'Unity Developer',
-  'Unreal Developer',
-  'C# / C++ Coder',
-  'VR / XR Builder',
-];
+(function () {
+  const slides = [...document.querySelectorAll('.hero-slide')];
+  if (slides.length < 2) return;
+  const titleEl = document.getElementById('hero-now-title');
+  const subEl   = document.getElementById('hero-now-sub');
+  const dotsEl  = document.querySelector('.hero-dots');
+  const reduce  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0, timer = null;
 
-let lineIdx = 0, charIdx = 0, deleting = false;
-const typedEl = document.getElementById('typed-text');
+  const dots = slides.map((_, i) => {
+    const d = document.createElement('i');
+    dotsEl.appendChild(d);
+    return d;
+  });
 
-function type() {
-  const current = lines[lineIdx];
-
-  if (!deleting) {
-    typedEl.textContent = current.slice(0, ++charIdx);
-    if (charIdx === current.length) {
-      deleting = true;
-      setTimeout(type, 1800);
-      return;
-    }
-  } else {
-    typedEl.textContent = current.slice(0, --charIdx);
-    if (charIdx === 0) {
-      deleting  = false;
-      lineIdx   = (lineIdx + 1) % lines.length;
-    }
+  function show(i) {
+    index = (i + slides.length) % slides.length;
+    slides.forEach((el, n) => el.classList.toggle('is-on', n === index));
+    dots.forEach((el, n) => el.classList.toggle('is-on', n === index));
+    titleEl.textContent = slides[index].dataset.title;
+    subEl.textContent = slides[index].dataset.sub;
   }
-  setTimeout(type, deleting ? 50 : 90);
-}
-type();
+  show(0);
+  if (!reduce) {
+    timer = setInterval(() => show(index + 1), 5200);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { clearInterval(timer); timer = null; }
+      else if (!timer) timer = setInterval(() => show(index + 1), 5200);
+    });
+  }
+}());
+
+/* ============================================
+   PROJECT GRIDS — show the first few, expand on demand
+   ============================================ */
+document.querySelectorAll('.pub-grid').forEach(grid => {
+  const CAP = 5;
+  const cards = grid.querySelectorAll('.pub-card');
+  if (cards.length <= CAP + 1) return;
+  grid.classList.add('is-capped');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'show-all';
+  btn.innerHTML = 'Show all ' + cards.length + ' projects <span aria-hidden="true">&darr;</span>';
+  btn.addEventListener('click', () => {
+    const open = grid.classList.toggle('is-capped') === false;
+    btn.innerHTML = open
+      ? 'Show fewer <span aria-hidden="true">&uarr;</span>'
+      : 'Show all ' + cards.length + ' projects <span aria-hidden="true">&darr;</span>';
+  });
+  grid.after(btn);
+});
 
 /* ============================================
    SKILL BAR BUILDER & INTERSECTION OBSERVER

@@ -4,17 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ahmed Afifi | Game Programmer</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23040609'/%3E%3Crect x='4' y='12' width='24' height='10' rx='3' fill='none' stroke='%2300ffa3' stroke-width='1.5'/%3E%3Crect x='7' y='14.5' width='1.5' height='5' rx='0.75' fill='%2300ffa3'/%3E%3Crect x='5.5' y='16' width='4.5' height='1.5' rx='0.75' fill='%2300ffa3'/%3E%3Ccircle cx='23' cy='16' r='1.1' fill='%2300ffa3'/%3E%3Ccircle cx='25.5' cy='18.5' r='1.1' fill='%2300ffa3'/%3E%3Crect x='14' y='11' width='4' height='1.5' rx='0.5' fill='%2300ffa3'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316171b'/%3E%3Crect x='4' y='12' width='24' height='10' rx='3' fill='none' stroke='%23ff7a1a' stroke-width='1.5'/%3E%3Crect x='7' y='14.5' width='1.5' height='5' rx='0.75' fill='%23ff7a1a'/%3E%3Crect x='5.5' y='16' width='4.5' height='1.5' rx='0.75' fill='%23ff7a1a'/%3E%3Ccircle cx='23' cy='16' r='1.1' fill='%23ff7a1a'/%3E%3Ccircle cx='25.5' cy='18.5' r='1.1' fill='%23ff7a1a'/%3E%3Crect x='14' y='11' width='4' height='1.5' rx='0.5' fill='%23ff7a1a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="game.css" />
+  <link rel="stylesheet" href="theme.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-
-  <!-- Particle Canvas -->
-  <canvas id="bg-canvas"></canvas>
 
   <!-- ===== GAME VIEW ===== -->
   <div id="game-root" hidden>
@@ -57,639 +55,187 @@
   <!-- ===== CLASSIC (recruiter) VIEW ===== -->
   <div id="classic-root">
 
-  <button type="button" class="play-fab" data-mode-switch="game" title="Play the portfolio as a game">
-    <span class="play-fab-icon">▶</span>
-    <span class="play-fab-text">Play the Portfolio</span>
-  </button>
-
   <!-- Navigation -->
   <nav id="navbar">
     <a class="nav-logo" href="#hero" aria-label="Back to top">
-      <span class="glitch" data-text="AA">&lt;AA/&gt;</span>
+      <span class="logo-mark">AA</span>
+      <span class="logo-text">Ahmed Afifi</span>
     </a>
     <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
+      <li><a href="#studio" data-also="games">Work</a></li>
       <li><a href="#liveops">LiveOps</a></li>
       <li><a href="#it">IT</a></li>
-      <li><a href="#journey">Journey</a></li>
-      <li><a href="#games" data-also="studio">Work</a></li>
-      <li><a href="#certificates">Certs</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button type="button" class="nav-cv" data-cv-open aria-haspopup="dialog">⬇ CV</button>
+    <div class="nav-actions">
+      <button type="button" class="nav-play" data-mode-switch="game" title="Play the portfolio as a game">&#9654; Play</button>
+      <button type="button" class="nav-cv" data-cv-open aria-haspopup="dialog">CV</button>
+    </div>
     <button class="hamburger" id="hamburger" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
+  <main id="stage">
+
   <!-- Hero Section -->
   <section id="hero">
-    <div class="hero-content">
-      <p class="hero-pre">Hello, World! I'm</p>
-      <h1 class="hero-name glitch" data-text="Ahmed Afifi">Ahmed Afifi</h1>
-      <div class="hero-title-wrap">
-        <span class="hero-cursor">_</span>
-        <span class="hero-typed" id="typed-text"></span>
-      </div>
+    <div class="hero-slides" aria-hidden="true">
+      <img class="hero-slide is-on" src="assets/covers/tales-of-khayaal.png" alt="" data-title="Tales of Khayaal" data-sub="Narrative action-adventure" data-href="#studio">
+      <img class="hero-slide" src="assets/covers/kema/kema-cover.jpg" alt="" data-title="KEMA &mdash; The Black Land" data-sub="Multiplayer card game &middot; LiveOps" data-href="#studio" loading="lazy">
+      <img class="hero-slide" src="assets/covers/one-state-cover.jpg" alt="" data-title="One State" data-sub="Open-world mobile action" data-href="#studio" loading="lazy">
+      <img class="hero-slide" src="assets/covers/cubex-cover.jpg" alt="" data-title="CUBEX" data-sub="Real-time strategy battler" data-href="#studio" loading="lazy">
+      <img class="hero-slide" src="assets/covers/project-clash.png" alt="" data-title="Project Clash" data-sub="Multiplayer VR card battler" data-href="#studio" loading="lazy">
+    </div>
+    <div class="hero-shade"></div>
+
+    <div class="hero-inner">
+      <p class="hero-pre">Game Programmer &middot; Cairo, Egypt</p>
+      <h1 class="hero-name">Ahmed Afifi</h1>
       <p class="hero-desc">
-        Crafting immersive game experiences through code. Passionate about
-        pushing the boundaries of interactive entertainment.
+        I build gameplay systems, multiplayer and the live-service backends behind shipped games.
       </p>
       <div class="hero-buttons">
-        <a href="#journey" class="btn btn-primary">View My Work</a>
-        <button type="button" class="btn btn-outline" data-cv-open aria-haspopup="dialog">Generate CV</button>
-      </div>
-      <p class="hero-cv-note">Game, IT, or both in one — pick a CV and it downloads as a PDF.</p>
-      <div class="hero-socials">
-        <a href="https://github.com/ahmedafifiabodu" target="_blank" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.31 9.42 7.9 10.95.58.1.79-.25.79-.56v-2.05c-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.07 11.07 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56C20.2 21.42 23.5 17.1 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/ahmedafifiabdou/" target="_blank" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.27V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-        </a>
-        <a href="#contact" aria-label="Email">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-        </a>
+        <a href="#studio" class="btn btn-primary">See the work</a>
+        <button type="button" class="btn btn-outline" data-mode-switch="game">&#9654; Play my portfolio</button>
       </div>
     </div>
-    <div class="scroll-indicator">
-      <div class="scroll-line"></div>
-      <span>Scroll</span>
-    </div>
+
+    <a class="hero-now" href="#studio" aria-label="Jump to projects">
+      <span class="hero-now-label">Now showing</span>
+      <b id="hero-now-title">Tales of Khayaal</b>
+      <small id="hero-now-sub">Narrative action-adventure</small>
+      <span class="hero-dots" aria-hidden="true"></span>
+    </a>
   </section>
 
-  <!-- About Section -->
-  <section id="about" class="section">
+  <!-- In Development Section -->
+  <section id="studio" class="section">
     <div class="container">
-      <h2 class="section-title">About <span>Me</span></h2>
-      <div class="about-grid">
-        <div class="about-avatar-wrap">
-          <div class="avatar-hex">
-            <div class="hex-inner">
-              <img src="https://unavatar.io/github/ahmedafifiabodu" alt="Ahmed Afifi profile photo" class="avatar-photo" loading="lazy">
-            </div>
+      <h2 class="section-title">In <span>Development</span></h2>
+      <p class="section-sub">Unreleased & internal work</p>
+      <div class="pub-grid">
+
+        <div class="pub-card wip">
+          <div class="pub-cover">
+            <img src="assets/covers/tales-of-khayaal.png" alt="Tales of Khayaal key art" loading="lazy">
+            <span class="pub-number">14</span>
+            <span class="pub-flag">In Development</span>
           </div>
-          <div class="about-info-cards">
-            <div class="info-card">
-              <span class="info-icon">📍</span>
-              <span>Nasr City, Cairo, Egypt</span>
-            </div>
-            <div class="info-card">
-              <span class="info-icon">📞</span>
-              <span>+2010-900-23274</span>
-            </div>
-            <div class="info-card">
-              <span class="info-icon">✉️</span>
-              <span>aafifi1988@icloud.com</span>
-            </div>
-            <div class="info-card">
-              <span class="info-icon">🌐</span>
-              <span>English &amp; Arabic</span>
-            </div>
+          <div class="pub-body">
+            <h3>Tales of Khayaal</h3>
+            <p class="pub-desc">Narrative action-adventure set in the Tales of Khayaal universe by Gould Studio. I build the gameplay systems — an ability &amp; attribute framework, combat backed by a custom in-editor attack authoring tool, traversal, crowd simulation and a quest system across a living city.</p>
+            <div class="pub-tags"><span>Unity</span><span>Action-Adventure</span><span>Quest System</span><span>Combat</span></div>
+          </div>
+          <div class="pub-actions">
+            <a href="https://www.talesofkhayaal.com" target="_blank" class="pub-btn site">🌐 Website</a>
+            <a href="https://www.launchgood.com/v4/campaign/tales_of_khayaal_by_gould_studio?src=internal_comm_page" target="_blank" class="pub-btn campaign">◈ Campaign</a>
+            <a href="https://www.linkedin.com/posts/petergouldart_tales-of-khayaal-community-update-1-activity-7421105535976067072-rrjW/" target="_blank" class="pub-btn gameplay">▶ Gameplay</a>
+            <a href="https://www.linkedin.com/posts/petergouldart_big-update-youre-invited-to-play-our-first-activity-7460591484866596864-p2EH/" target="_blank" class="pub-btn gameplay">▶ First Playtest</a>
           </div>
         </div>
-        <div class="about-text">
-          <p>
-            Professional game programmer with experience in coding for regulated environments
-            and corporate organizations. My expertise lies in <strong>gaming development</strong>
-            using languages like <strong>C++, C#, Python,</strong> and <strong>JavaScript</strong>.
-          </p>
-          <p>
-            Currently working as a <strong>Game Developer at 2024 Studios</strong>, where I design
-            and program engaging gameplay mechanics, troubleshoot issues, and collaborate with
-            artists to bring game concepts to life.
-          </p>
-          <p>
-            I thrive on crafting immersive experiences — from open-world Unreal adventures
-            to VR interactions and narrative-driven journeys. Every project is a new level to conquer.
-          </p>
-          <div class="about-tags">
-            <span class="tag">Unity</span>
-            <span class="tag">Unreal Engine</span>
-            <span class="tag">C#</span>
-            <span class="tag">C++</span>
-            <span class="tag">Game Design</span>
-            <span class="tag">VR/XR</span>
+
+        <div class="pub-card wip">
+          <div class="pub-cover">
+            <img src="assets/covers/project-clash.png" alt="Project Clash key art" loading="lazy">
+            <span class="pub-number">15</span>
+            <span class="pub-flag">In Development</span>
+          </div>
+          <div class="pub-body">
+            <h3>Project Clash</h3>
+            <p class="pub-desc">A multiplayer VR card battler in the spirit of Clash Royale — draw from your deck, deploy units down the lanes and break the opposing towers, played room-scale in VR with networked matches, voice chat and a spectator view.</p>
+            <div class="pub-tags"><span>Unity</span><span>VR / XR</span><span>Multiplayer</span><span>Netcode</span><span>Cards</span></div>
+          </div>
+          <div class="pub-actions">
+            <span class="pub-status">Internal project — not public</span>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Skills Section -->
-  <section id="skills" class="section section-alt">
-    <div class="container">
-      <h2 class="section-title">Skills &amp; <span>Expertise</span></h2>
-      <div class="skills-grid">
-        <div class="skill-category">
-          <h3><span class="cat-icon">🎮</span> Game Engines</h3>
-          <div class="skill-levels">
-            <div class="skill-row" data-level="5">
-              <span class="skill-name">Unity</span>
-              <span class="skill-tier t-primary">Primary</span>
-              <span class="skill-pips" aria-hidden="true"></span>
-              <span class="skill-note">Ships nearly all of my work — C# gameplay, tools &amp; UGS backends</span>
-            </div>
-            <div class="skill-row" data-level="2">
-              <span class="skill-name">Unreal Engine</span>
-              <span class="skill-tier t-working">Working</span>
-              <span class="skill-pips" aria-hidden="true"></span>
-              <span class="skill-note">C++ and Blueprints — jam titles and coursework</span>
-            </div>
+        <div class="pub-card wip">
+          <div class="pub-cover">
+            <img src="assets/covers/rabeh.png" alt="Rabeh key art" loading="lazy">
+            <span class="pub-number">16</span>
+            <span class="pub-flag">In Development</span>
+          </div>
+          <div class="pub-body">
+            <h3>Rabeh — رابح</h3>
+            <p class="pub-desc">MENA's first reward-gaming mobile platform. Players work through a daily chain of casual-game quests and unlock real, brand-funded vouchers (Talabat, Carrefour, Amazon, noon…). The economy is fully server-authoritative — the client only ever reports raw gameplay events; Cloud Code evaluates quest progress and mints every coupon.</p>
+            <div class="pub-tags"><span>Unity 6</span><span>Mobile</span><span>UGS</span><span>Cloud Code</span><span>Arabic-Ready</span></div>
+          </div>
+          <div class="pub-actions">
+            <span class="pub-status">Private repository — not public</span>
           </div>
         </div>
-        <div class="skill-category">
-          <h3><span class="cat-icon">💻</span> Programming Languages</h3>
-          <div class="skill-levels">
-            <div class="skill-row" data-level="5">
-              <span class="skill-name">C#</span>
-              <span class="skill-tier t-primary">Primary</span>
-              <span class="skill-pips" aria-hidden="true"></span>
-            </div>
-            <div class="skill-row" data-level="4">
-              <span class="skill-name">C++</span>
-              <span class="skill-tier t-advanced">Advanced</span>
-              <span class="skill-pips" aria-hidden="true"></span>
-            </div>
-            <div class="skill-row" data-level="3">
-              <span class="skill-name">Python</span>
-              <span class="skill-tier t-proficient">Proficient</span>
-              <span class="skill-pips" aria-hidden="true"></span>
-            </div>
-            <div class="skill-row" data-level="3">
-              <span class="skill-name">JavaScript</span>
-              <span class="skill-tier t-proficient">Proficient</span>
-              <span class="skill-pips" aria-hidden="true"></span>
-            </div>
-            <div class="skill-row" data-level="2">
-              <span class="skill-name">Java</span>
-              <span class="skill-tier t-working">Working</span>
-              <span class="skill-pips" aria-hidden="true"></span>
-            </div>
+
+        <div class="pub-card wip">
+          <div class="pub-cover">
+            <img src="https://sanagamesstudio.com/temple_garden_game_poster.png" alt="Temple Garden key art" loading="lazy">
+            <span class="pub-number">17</span>
+            <span class="pub-flag">In Development</span>
+          </div>
+          <div class="pub-body">
+            <h3>Temple Garden</h3>
+            <p class="pub-desc">Mobile simulation game for Sana Games Studio — grow real Egyptian plants within a sacred temple, watering and caring for them to earn Coins and XP, unlock new areas, and expand the temple while surfacing the cultural significance of ancient Egyptian plants.</p>
+            <div class="pub-tags"><span>Unity</span><span>Mobile</span><span>Simulation</span><span>Egyptian Culture</span></div>
+          </div>
+          <div class="pub-actions">
+            <a href="https://sanagamesstudio.com/temple-garden.html" target="_blank" class="pub-btn site">🌐 Website</a>
           </div>
         </div>
-        <div class="skill-category">
-          <h3><span class="cat-icon">🧠</span> Soft Skills</h3>
-          <div class="skill-pills">
-            <span class="pill">Problem Solving</span>
-            <span class="pill">Teamwork</span>
-            <span class="pill">Time Management</span>
-            <span class="pill">Communication</span>
-            <span class="pill">Adaptability</span>
+
+        <div class="pub-card wip">
+          <div class="pub-cover">
+            <img src="assets/covers/kema/kema-cover.jpg" alt="KEMA title screen, lobby and match board" loading="lazy">
+            <span class="pub-number">18</span>
+            <span class="pub-flag">In Development</span>
+          </div>
+          <div class="pub-body">
+            <h3>KEMA — The Black Land</h3>
+            <p class="pub-desc">Ancient-Egyptian multiplayer card game for Sana Game Studios. Each player raises a four-level pyramid from land cards under an anti-mirroring rule, over Netcode + Relay. I moved its backend onto our UGS game service — guest and linked accounts, Matchmaker, friends, chat — and built its LiveOps: login streaks, daily/weekly quests, Pharaoh's Pass and a timed-offer store.</p>
+            <div class="pub-tags"><span>Unity 6</span><span>Mobile</span><span>Multiplayer</span><span>UGS</span><span>LiveOps</span></div>
+          </div>
+          <div class="pub-actions">
+            <a href="#liveops" class="pub-btn gameplay">◈ LiveOps</a>
+            <span class="pub-status">Pre-release</span>
           </div>
         </div>
-        <div class="skill-category">
-          <h3><span class="cat-icon">🖥️</span> IT &amp; Infrastructure</h3>
-          <div class="skill-pills">
-            <span class="pill">Active Directory</span>
-            <span class="pill">Group Policy</span>
-            <span class="pill">DNS &amp; DHCP</span>
-            <span class="pill">Exchange Server</span>
-            <span class="pill">WSUS</span>
-            <span class="pill">WDS</span>
-            <span class="pill">Hyper-V</span>
-            <span class="pill">NTFS Security</span>
-            <span class="pill">MikroTik Firewall</span>
-            <span class="pill">Bitdefender GravityZone</span>
-            <span class="pill">PowerShell</span>
+
+        <div class="pub-card wip">
+          <div class="pub-cover">
+            <img src="assets/covers/one-state-cover.jpg" alt="One State key art" loading="lazy">
+            <span class="pub-number">19</span>
+            <span class="pub-flag">In Development</span>
           </div>
-          <p class="skill-cat-note"><a href="#it">See the full infrastructure track →</a></p>
-        </div>
-        <div class="skill-category">
-          <h3><span class="cat-icon">🛠️</span> Specializations</h3>
-          <div class="skill-pills">
-            <span class="pill">Gameplay Mechanics</span>
-            <span class="pill">VR / XR Dev</span>
-            <span class="pill">Narrative Design</span>
-            <span class="pill">AI &amp; Combat Systems</span>
-            <span class="pill">Multiplayer</span>
-            <span class="pill">LiveOps &amp; Live Services</span>
-            <span class="pill">Code Architecture</span>
+          <div class="pub-body">
+            <h3>One State</h3>
+            <p class="pub-desc">Open-world third-person mobile action game set in a living city with traffic and pedestrians. I built the UMA character-creation wizard and wardrobe, a server-authoritative inventory where weapons, ammo and pickups live in the backend, the login flow and HUD, and the Kashkha Pass — a 30-tier battle pass delivered as an app on the in-game phone.</p>
+            <div class="pub-tags"><span>Unity 6</span><span>Open World</span><span>UGS Economy</span><span>Battle Pass</span><span>Addressables</span></div>
           </div>
-          <p class="skill-cat-note"><a href="#liveops">See the LiveOps work →</a></p>
+          <div class="pub-actions">
+            <a href="#liveops" class="pub-btn gameplay">◈ LiveOps</a>
+            <span class="pub-status">Internal</span>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- LiveOps Section -->
-  <section id="liveops" class="section it-section lo-section">
-    <div class="container">
-      <h2 class="section-title">Live<span>Ops</span></h2>
-      <p class="section-sub">
-        The part of a game that keeps running after launch — seasons, quests, offers, events and the
-        backend that keeps them honest. I build it once, as a reusable service, and ship it under every game I work on.
-      </p>
-
-      <div class="it-headline">
-        <div class="it-head-meta">
-          <span class="it-role">Live Services &amp; Backend</span>
-          <span class="it-period">Aug 2026 – Present</span>
+        <div class="pub-card wip">
+          <div class="pub-cover">
+            <img src="assets/covers/cubex-cover.jpg" alt="CUBEX key art" loading="lazy">
+            <span class="pub-number">20</span>
+            <span class="pub-flag">In Development</span>
+          </div>
+          <div class="pub-body">
+            <h3>CUBEX</h3>
+            <p class="pub-desc">Real-time mobile strategy battler — unit, structure and command cards fought on dedicated servers. I own the meta and backend: UGS Matchmaker on Edgegap with reconnect and backfill, server-authoritative card rarities, the cup-ladder pass, missions, guilds, country leaderboards and a data-driven shop, events and mail — all tunable live without a client build.</p>
+            <div class="pub-tags"><span>Unity 6</span><span>Strategy</span><span>Dedicated Servers</span><span>Cloud Code</span><span>LiveOps</span></div>
+          </div>
+          <div class="pub-actions">
+            <a href="#liveops" class="pub-btn gameplay">◈ LiveOps</a>
+            <span class="pub-status">Internal</span>
+          </div>
         </div>
-        <p class="it-head-desc">
-          I'm a core author of the studio's shared live-services layer: a game-agnostic Unity package plus a
-          C# Cloud Code module on Unity Gaming Services. Designers tune passes, quests, prices and events from
-          config; the server owns every grant, so no client ever mints its own rewards.
-        </p>
-      </div>
 
-      <div class="lo-stats">
-        <div class="lo-stat"><b>28</b><span>runtime modules</span></div>
-        <div class="lo-stat"><b>~1 s</b><span>config edit → player</span></div>
-        <div class="lo-stat"><b>17 → 4</b><span>startup calls</span></div>
-        <div class="lo-stat"><b>280+</b><span>automated tests</span></div>
-      </div>
-
-      <!-- Architecture diagram -->
-      <figure class="it-diagram lo-diagram">
-        <svg viewBox="0 0 920 430" role="img" aria-labelledby="lo-diagram-title lo-diagram-desc">
-          <title id="lo-diagram-title">Live-services architecture</title>
-          <desc id="lo-diagram-desc">
-            Remote Config, the Game Service Admin window and scheduled triggers feed a server-authoritative
-            Cloud Code module, which stores state in Cloud Save, Economy and Leaderboards and serves three
-            games — One State, CUBEX and KEMA — taking raw gameplay events in and pushing state back out.
-          </desc>
-
-          <defs>
-            <marker id="lo-arrow" viewBox="0 0 10 10" refX="9" refY="5"
-                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#5a4a2a"></path>
-            </marker>
-          </defs>
-
-          <g stroke="#5a4a2a" stroke-width="1.6" fill="none" marker-end="url(#lo-arrow)">
-            <path d="M202 90 L268 90"></path>
-            <path d="M202 180 L268 180"></path>
-            <path d="M202 270 L268 270"></path>
-            <path d="M410 330 L410 358"></path>
-          </g>
-          <g stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.6" fill="none"
-             marker-start="url(#lo-arrow)" marker-end="url(#lo-arrow)">
-            <path d="M552 85 L688 85"></path>
-            <path d="M552 185 L688 185"></path>
-            <path d="M552 285 L688 285"></path>
-          </g>
-          <text x="620" y="36" class="d-sub">events in · state &amp; live push out</text>
-
-          <g class="d-node d-src">
-            <rect x="12" y="60" width="190" height="60" rx="8"></rect>
-            <text x="107" y="86" class="d-title">Remote Config</text>
-            <text x="107" y="104" class="d-sub">catalogs · prices · seasons</text>
-          </g>
-          <g class="d-node d-src">
-            <rect x="12" y="150" width="190" height="60" rx="8"></rect>
-            <text x="107" y="176" class="d-title">Admin Window</text>
-            <text x="107" y="194" class="d-sub">players · catalogs · bans</text>
-          </g>
-          <g class="d-node d-src">
-            <rect x="12" y="240" width="190" height="60" rx="8"></rect>
-            <text x="107" y="266" class="d-title">Triggers</text>
-            <text x="107" y="284" class="d-sub">resets · season reward mail</text>
-          </g>
-
-          <g class="d-node d-core">
-            <rect x="270" y="40" width="280" height="290" rx="10"></rect>
-            <text x="410" y="68" class="d-title">Cloud Code Module</text>
-            <text x="410" y="86" class="d-sub">server-authoritative · one-call bootstrap</text>
-            <text x="410" y="122" class="d-chiptext">Economy · Wallet · Inventory</text>
-            <text x="410" y="148" class="d-chiptext">Store · IAP · Ad rewards</text>
-            <text x="410" y="174" class="d-chiptext">Progression · Season passes</text>
-            <text x="410" y="200" class="d-chiptext">Missions · Login streaks</text>
-            <text x="410" y="226" class="d-chiptext">Mail · Chests · Rewards</text>
-            <text x="410" y="252" class="d-chiptext">Guilds · Leaderboard events</text>
-            <text x="410" y="278" class="d-chiptext">Moderation · Bans</text>
-            <text x="410" y="304" class="d-chiptext">Live updates · Diagnostics</text>
-          </g>
-
-          <g class="d-node d-store">
-            <rect x="270" y="360" width="280" height="56" rx="8"></rect>
-            <text x="410" y="384" class="d-title">UGS Data</text>
-            <text x="410" y="402" class="d-sub">Cloud Save · Economy · Leaderboards</text>
-          </g>
-
-          <g class="d-node d-game">
-            <rect x="690" y="52" width="218" height="66" rx="8"></rect>
-            <text x="799" y="80" class="d-title">One State</text>
-            <text x="799" y="98" class="d-sub">open world · Kashkha Pass</text>
-          </g>
-          <g class="d-node d-game">
-            <rect x="690" y="152" width="218" height="66" rx="8"></rect>
-            <text x="799" y="180" class="d-title">CUBEX</text>
-            <text x="799" y="198" class="d-sub">strategy · dedicated servers</text>
-          </g>
-          <g class="d-node d-game">
-            <rect x="690" y="252" width="218" height="66" rx="8"></rect>
-            <text x="799" y="280" class="d-title">KEMA</text>
-            <text x="799" y="298" class="d-sub">card game · Pharaoh's Pass</text>
-          </g>
-
-          <g class="d-legend">
-            <text x="690" y="360" class="d-legend-h">One backend</text>
-            <text x="690" y="382">3 games on the same core</text>
-            <text x="690" y="402">game-only logic in its own module</text>
-          </g>
-        </svg>
-        <figcaption>Simplified view of the shared live-services layer and the games built on it.</figcaption>
-      </figure>
-
-      <!-- what it covers -->
-      <div class="it-grid">
-        <article class="it-card">
-          <h3><span class="it-icon">🎛️</span> Live Config, No Build</h3>
-          <p>Catalogs, prices and seasons live in Remote Config. A change detector fingerprints them on download
-             and pushes the delta to connected players about a second after a deploy — from the dashboard, the
-             admin window or CI.</p>
-        </article>
-        <article class="it-card">
-          <h3><span class="it-icon">🎟️</span> Seasons &amp; Passes</h3>
-          <p>Free and premium tracks with pass XP, claim one or claim all, premium unlocks and season
-             countdowns. Shipped three ways: One State's Kashkha Pass, CUBEX's cup ladder and KEMA's Pharaoh's Pass.</p>
-        </article>
-        <article class="it-card">
-          <h3><span class="it-icon">📜</span> Missions &amp; Quests</h3>
-          <p>Daily, weekly, monthly and one-off goals. Progress comes from stats the game server reports, not
-             from the client, and rerolls are price-guarded so they can't be farmed.</p>
-        </article>
-        <article class="it-card">
-          <h3><span class="it-icon">📅</span> Retention Loops</h3>
-          <p>Login streaks and daily gifts, mail with send and expiry windows, chests whose contents can be
-             previewed, and a timed guest trial that nudges players to link an account.</p>
-        </article>
-        <article class="it-card">
-          <h3><span class="it-icon">💰</span> Economy &amp; Store</h3>
-          <p>Wallets and inventory owned by the server, first-purchase and limited-time offers, IAP, and
-             rewarded-ad placements drawing from weighted reward pools. Purchases validated server-side
-             (cap, unknown item, insufficient funds).</p>
-        </article>
-        <article class="it-card">
-          <h3><span class="it-icon">🏆</span> Competitive &amp; Social</h3>
-          <p>Guilds with shared missions and guild XP, global, regional and country leaderboards, and scheduled
-             resets that mail podium and rank-bracket rewards to every winner.</p>
-        </article>
-        <article class="it-card">
-          <h3><span class="it-icon">🛡️</span> Ops &amp; Moderation</h3>
-          <p>A Unity editor admin window for the live game: inspect and edit players, edit catalogs with
-             art previews, ban, bulk-delete test accounts, author matchmaking rules and watch match diagnostics.</p>
-        </article>
-        <article class="it-card">
-          <h3><span class="it-icon">📈</span> Observability &amp; Cost</h3>
-          <p>Per-endpoint call stats, crash reports tagged with the last backend call, opt-in usage reports and
-             slow-call logging. Cut a store purchase from ~12 backend requests to 2.</p>
-        </article>
-      </div>
-
-      <figure class="lo-shot">
-        <div class="lo-shot-row">
-          <button type="button" class="lo-zoom" aria-label="Zoom in on KEMA daily gifts">
-            <img src="assets/covers/kema/06-daily-gifts.jpg" alt="KEMA daily gifts login-streak calendar" loading="lazy">
-          </button>
-          <button type="button" class="lo-zoom" aria-label="Zoom in on KEMA quests">
-            <img src="assets/covers/kema/07-quests.jpg" alt="KEMA daily, weekly and monthly quests" loading="lazy">
-          </button>
-          <button type="button" class="lo-zoom" aria-label="Zoom in on KEMA Pharaoh's Pass">
-            <img src="assets/covers/kema/08-pharaohs-pass.jpg" alt="KEMA Pharaoh's Pass season track" loading="lazy">
-          </button>
-        </div>
-        <figcaption>The same layer, on screen: KEMA's login-streak calendar, daily/weekly/monthly quests and Pharaoh's Pass — captured from the running build.</figcaption>
-      </figure>
-
-    </div>
-  </section>
-
-  <!-- IT & Infrastructure Section -->
-  <section id="it" class="section it-section">
-    <div class="container">
-      <h2 class="section-title">IT &amp; <span>Infrastructure</span></h2>
-      <p class="section-sub">
-        Before the games, and alongside them — nine years running a corporate Windows Server
-        environment end to end. Sole administrator, 2 servers, 20–30 workstations.
-      </p>
-
-      <div class="it-headline">
-        <div class="it-head-meta">
-          <span class="it-role">IT Specialist</span>
-          <span class="it-org">Elfath Group</span>
-          <span class="it-period">Aug 2013 – Jan 2023</span>
-        </div>
-        <p class="it-head-desc">
-          I designed the domain, built the servers, wrote the policies, held the perimeter, and
-          supported every user on top of it. No team to escalate to — if it broke, it was mine.
-        </p>
-      </div>
-
-      <!-- Architecture diagram -->
-      <figure class="it-diagram">
-        <svg viewBox="0 0 920 470" role="img" aria-labelledby="it-diagram-title it-diagram-desc">
-          <title id="it-diagram-title">Elfath Group network architecture</title>
-          <desc id="it-diagram-desc">
-            Internet reaches a MikroTik firewall acting as gateway, which feeds the LAN switch.
-            The switch connects a Hyper-V host running the domain controller with Active Directory,
-            DNS, DHCP, WSUS, WDS and file services; a second server running Exchange; and 20 to 30
-            domain-joined workstations. Bitdefender GravityZone covers all servers and workstations.
-          </desc>
-
-          <defs>
-            <marker id="it-arrow" viewBox="0 0 10 10" refX="9" refY="5"
-                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#3f5068"></path>
-            </marker>
-            <linearGradient id="it-srv" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#132033"></stop>
-              <stop offset="1" stop-color="#0d1622"></stop>
-            </linearGradient>
-          </defs>
-
-          <!-- links -->
-          <g class="d-link" stroke="#3f5068" stroke-width="1.6" fill="none" marker-end="url(#it-arrow)">
-            <path d="M92 64 L212 64"></path>
-            <path d="M300 88 L300 128"></path>
-            <path d="M300 176 L300 214"></path>
-            <path d="M232 238 L142 238"></path>
-            <path d="M368 238 L470 238"></path>
-            <path d="M300 300 L300 344"></path>
-          </g>
-
-          <!-- internet -->
-          <g class="d-node d-ext">
-            <rect x="12" y="42" width="80" height="44" rx="8"></rect>
-            <text x="52" y="70">Internet</text>
-          </g>
-
-          <!-- firewall -->
-          <g class="d-node d-fw">
-            <rect x="212" y="42" width="176" height="46" rx="8"></rect>
-            <text x="300" y="63" class="d-title">MikroTik Firewall</text>
-            <text x="300" y="79" class="d-sub">gateway · access control · filtering</text>
-          </g>
-
-          <!-- switch -->
-          <g class="d-node d-sw">
-            <rect x="212" y="128" width="176" height="48" rx="8"></rect>
-            <text x="300" y="149" class="d-title">LAN Switch</text>
-            <text x="300" y="165" class="d-sub">DHCP-addressed segment</text>
-          </g>
-
-          <!-- host server (hyper-v) -->
-          <g class="d-node d-host">
-            <rect x="232" y="214" width="136" height="86" rx="8" fill="url(#it-srv)"></rect>
-            <text x="300" y="236" class="d-title">Server 1</text>
-            <text x="300" y="252" class="d-sub">Hyper-V host</text>
-            <text x="300" y="274" class="d-chiptext">AD DS · DNS · DHCP</text>
-            <text x="300" y="290" class="d-chiptext">GPO · WSUS · WDS · Files</text>
-          </g>
-
-          <!-- exchange -->
-          <g class="d-node d-mail">
-            <rect x="470" y="214" width="150" height="86" rx="8" fill="url(#it-srv)"></rect>
-            <text x="545" y="236" class="d-title">Server 2</text>
-            <text x="545" y="252" class="d-sub">Exchange Server</text>
-            <text x="545" y="274" class="d-chiptext">mailboxes · mail flow</text>
-            <text x="545" y="290" class="d-chiptext">transport rules · OWA</text>
-          </g>
-
-          <!-- file shares callout -->
-          <g class="d-node d-files">
-            <rect x="12" y="214" width="130" height="48" rx="8"></rect>
-            <text x="77" y="235" class="d-title">Dept. Shares</text>
-            <text x="77" y="251" class="d-sub">group-based NTFS ACLs</text>
-          </g>
-
-          <!-- workstations -->
-          <g class="d-node d-clients">
-            <rect x="160" y="344" width="280" height="62" rx="8"></rect>
-            <text x="300" y="368" class="d-title">20–30 Workstations</text>
-            <text x="300" y="386" class="d-sub">domain-joined · GPO-managed · WDS-imaged</text>
-          </g>
-
-          <!-- endpoint security band -->
-          <g class="d-node d-av">
-            <rect x="470" y="330" width="150" height="76" rx="8"></rect>
-            <text x="545" y="356" class="d-title">GravityZone</text>
-            <text x="545" y="374" class="d-sub">central policy</text>
-            <text x="545" y="390" class="d-sub">detection · quarantine</text>
-          </g>
-          <path class="d-cover" d="M470 368 L448 368 L448 375 L440 375" stroke="#a855f7"
-                stroke-width="1.4" stroke-dasharray="4 4" fill="none"></path>
-          <path class="d-cover" d="M470 350 L448 350 L448 262 L368 262" stroke="#a855f7"
-                stroke-width="1.4" stroke-dasharray="4 4" fill="none"></path>
-
-          <!-- legend -->
-          <g class="d-legend">
-            <text x="660" y="60" class="d-legend-h">Scale</text>
-            <text x="660" y="82">2 servers</text>
-            <text x="660" y="102">20–30 workstations</text>
-            <text x="660" y="122">1 administrator — me</text>
-            <text x="660" y="158" class="d-legend-h">Span</text>
-            <text x="660" y="180">Aug 2013 – Jan 2023</text>
-          </g>
-        </svg>
-        <figcaption>Network and server layout I owned at Elfath Group, redrawn from the production setup.</figcaption>
-      </figure>
-
-      <!-- stack grid -->
-      <div class="it-grid">
-
-        <article class="it-card">
-          <h3><span class="it-icon">🗂️</span> Active Directory</h3>
-          <p>Built the domain from scratch — forest and domain setup, an OU tree mapped to the
-             company's departments, security groups, and delegated rights. Replaced scattered local
-             accounts with one managed identity per person.</p>
-        </article>
-
-        <article class="it-card">
-          <h3><span class="it-icon">🌐</span> DNS &amp; DHCP</h3>
-          <p>AD-integrated zones with forwarders and scavenging, plus DHCP scopes, reservations and
-             options. Ended the static-IP collisions and the per-machine network fiddling.</p>
-        </article>
-
-        <article class="it-card">
-          <h3><span class="it-icon">📜</span> Group Policy</h3>
-          <p>The policy baseline: password and lockout rules, desktop and security lockdown, mapped
-             drives and printers, software deployment, targeted per OU with security and WMI filtering.</p>
-        </article>
-
-        <article class="it-card">
-          <h3><span class="it-icon">✉️</span> Exchange Server</h3>
-          <p>Company mail brought in-house — mailbox databases, mail flow and connectors, distribution
-             lists, shared mailboxes, transport rules, and OWA access.</p>
-        </article>
-
-        <article class="it-card">
-          <h3><span class="it-icon">🔐</span> Folder Security</h3>
-          <p>A least-privilege share model on NTFS: department-scoped shares, ACLs granted to groups
-             rather than individuals, and auditing so access to sensitive directories was traceable.</p>
-        </article>
-
-        <article class="it-card">
-          <h3><span class="it-icon">🩹</span> WSUS</h3>
-          <p>Centralised patching with computer groups and staged approvals, so updates were piloted
-             and tracked rather than left to each machine to sort out alone.</p>
-        </article>
-
-        <article class="it-card">
-          <h3><span class="it-icon">💽</span> WDS</h3>
-          <p>Network OS deployment from a standard image. A new or wiped machine PXE-boots and comes
-             back a working, domain-joined workstation — no manual install, no drift between desktops.</p>
-        </article>
-
-        <article class="it-card">
-          <h3><span class="it-icon">🧱</span> Hyper-V</h3>
-          <p>Server roles run as virtual machines — sized, switched and checkpointed, so changes could
-             be tested and rolled back instead of gambling with live services.</p>
-        </article>
-
-        <article class="it-card">
-          <h3><span class="it-icon">🛡️</span> MikroTik Firewall</h3>
-          <p>The internet gateway. Per-user and per-group rules deciding who got out at all, and
-             content and service filtering deciding what they could reach once they did.</p>
-        </article>
-
-        <article class="it-card">
-          <h3><span class="it-icon">🦠</span> Bitdefender GravityZone</h3>
-          <p>Endpoint protection pushed to every machine from one console — policies by group,
-             detections and quarantine monitored centrally, remediation handled from the same place.</p>
-        </article>
-
-      </div>
-
-      <div class="it-footer">
-        <p class="it-note">
-          <strong>On evidence:</strong> this environment was production, and its screenshots aren't
-          mine to publish. So I'm rebuilding the stack as a documented Hyper-V lab — architecture,
-          build scripts, and the policy baseline — and publishing that instead. In progress.
-        </p>
-        <div class="it-actions">
-          <a href="cv/it-cv.html" class="btn btn-primary" target="_blank" rel="noopener">View IT CV</a>
-          <a href="#contact" class="btn btn-outline">Talk Infrastructure</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Journey Mini-Game Invite -->
-  <section id="journey" class="section">
-    <div class="container">
-      <h2 class="section-title">My <span>Journey</span></h2>
-      <p class="journey-subtitle">Rather than read it — play it. My whole career is a side-scrolling level.</p>
-      <div class="play-invite">
-        <div class="play-invite-art" aria-hidden="true">
-          <span class="pi-gem"></span><span class="pi-gem"></span><span class="pi-gem"></span>
-        </div>
-        <div class="play-invite-body">
-          <h3>Enter the Journey</h3>
-          <p>
-            Walk from 2013 to today across eight zones — land on career pillars, collect
-            the game gems, charge the skill totems, and inspect the trophies in the vault.
-          </p>
-          <ul class="play-invite-keys">
-            <li><kbd>←</kbd> <kbd>→</kbd> move</li>
-            <li><kbd>Space</kbd> jump</li>
-            <li><kbd>Shift</kbd> sprint</li>
-          </ul>
-          <button type="button" class="btn btn-primary" data-mode-switch="game">▶ Play the Portfolio</button>
-        </div>
       </div>
     </div>
   </section>
@@ -916,131 +462,583 @@
     </div>
   </section>
 
-  <!-- In Development Section -->
-  <section id="studio" class="section">
+  <!-- LiveOps Section -->
+  <section id="liveops" class="section it-section lo-section">
     <div class="container">
-      <h2 class="section-title">In <span>Development</span></h2>
-      <p class="section-sub">Unreleased & internal work</p>
-      <div class="pub-grid">
+      <h2 class="section-title">Live<span>Ops</span></h2>
+      <p class="section-sub">
+        The part of a game that keeps running after launch — seasons, quests, offers, events and the
+        backend that keeps them honest. I build it once, as a reusable service, and ship it under every game I work on.
+      </p>
 
-        <div class="pub-card wip">
-          <div class="pub-cover">
-            <img src="assets/covers/tales-of-khayaal.png" alt="Tales of Khayaal key art" loading="lazy">
-            <span class="pub-number">14</span>
-            <span class="pub-flag">In Development</span>
-          </div>
-          <div class="pub-body">
-            <h3>Tales of Khayaal</h3>
-            <p class="pub-desc">Narrative action-adventure set in the Tales of Khayaal universe by Gould Studio. I build the gameplay systems — an ability &amp; attribute framework, combat backed by a custom in-editor attack authoring tool, traversal, crowd simulation and a quest system across a living city.</p>
-            <div class="pub-tags"><span>Unity</span><span>Action-Adventure</span><span>Quest System</span><span>Combat</span></div>
-          </div>
-          <div class="pub-actions">
-            <a href="https://www.talesofkhayaal.com" target="_blank" class="pub-btn site">🌐 Website</a>
-            <a href="https://www.launchgood.com/v4/campaign/tales_of_khayaal_by_gould_studio?src=internal_comm_page" target="_blank" class="pub-btn campaign">◈ Campaign</a>
-            <a href="https://www.linkedin.com/posts/petergouldart_tales-of-khayaal-community-update-1-activity-7421105535976067072-rrjW/" target="_blank" class="pub-btn gameplay">▶ Gameplay</a>
-            <a href="https://www.linkedin.com/posts/petergouldart_big-update-youre-invited-to-play-our-first-activity-7460591484866596864-p2EH/" target="_blank" class="pub-btn gameplay">▶ First Playtest</a>
+      <div class="it-headline">
+        <div class="it-head-meta">
+          <span class="it-role">Live Services &amp; Backend</span>
+          <span class="it-period">Aug 2026 – Present</span>
+        </div>
+        <p class="it-head-desc">
+          I'm a core author of the studio's shared live-services layer: a game-agnostic Unity package plus a
+          C# Cloud Code module on Unity Gaming Services. Designers tune passes, quests, prices and events from
+          config; the server owns every grant, so no client ever mints its own rewards.
+        </p>
+      </div>
+
+      <div class="lo-stats">
+        <div class="lo-stat"><b>28</b><span>runtime modules</span></div>
+        <div class="lo-stat"><b>~1 s</b><span>config edit → player</span></div>
+        <div class="lo-stat"><b>17 → 4</b><span>startup calls</span></div>
+        <div class="lo-stat"><b>280+</b><span>automated tests</span></div>
+      </div>
+
+      <!-- Architecture diagram -->
+      <figure class="it-diagram lo-diagram">
+        <svg viewBox="0 0 920 430" role="img" aria-labelledby="lo-diagram-title lo-diagram-desc">
+          <title id="lo-diagram-title">Live-services architecture</title>
+          <desc id="lo-diagram-desc">
+            Remote Config, the Game Service Admin window and scheduled triggers feed a server-authoritative
+            Cloud Code module, which stores state in Cloud Save, Economy and Leaderboards and serves three
+            games — One State, CUBEX and KEMA — taking raw gameplay events in and pushing state back out.
+          </desc>
+
+          <defs>
+            <marker id="lo-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#5a4a2a"></path>
+            </marker>
+          </defs>
+
+          <g stroke="#5a4a2a" stroke-width="1.6" fill="none" marker-end="url(#lo-arrow)">
+            <path d="M202 90 L268 90"></path>
+            <path d="M202 180 L268 180"></path>
+            <path d="M202 270 L268 270"></path>
+            <path d="M410 330 L410 358"></path>
+          </g>
+          <g stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.6" fill="none"
+             marker-start="url(#lo-arrow)" marker-end="url(#lo-arrow)">
+            <path d="M552 85 L688 85"></path>
+            <path d="M552 185 L688 185"></path>
+            <path d="M552 285 L688 285"></path>
+          </g>
+          <text x="620" y="36" class="d-sub">events in · state &amp; live push out</text>
+
+          <g class="d-node d-src">
+            <rect x="12" y="60" width="190" height="60" rx="8"></rect>
+            <text x="107" y="86" class="d-title">Remote Config</text>
+            <text x="107" y="104" class="d-sub">catalogs · prices · seasons</text>
+          </g>
+          <g class="d-node d-src">
+            <rect x="12" y="150" width="190" height="60" rx="8"></rect>
+            <text x="107" y="176" class="d-title">Admin Window</text>
+            <text x="107" y="194" class="d-sub">players · catalogs · bans</text>
+          </g>
+          <g class="d-node d-src">
+            <rect x="12" y="240" width="190" height="60" rx="8"></rect>
+            <text x="107" y="266" class="d-title">Triggers</text>
+            <text x="107" y="284" class="d-sub">resets · season reward mail</text>
+          </g>
+
+          <g class="d-node d-core">
+            <rect x="270" y="40" width="280" height="290" rx="10"></rect>
+            <text x="410" y="68" class="d-title">Cloud Code Module</text>
+            <text x="410" y="86" class="d-sub">server-authoritative · one-call bootstrap</text>
+            <text x="410" y="122" class="d-chiptext">Economy · Wallet · Inventory</text>
+            <text x="410" y="148" class="d-chiptext">Store · IAP · Ad rewards</text>
+            <text x="410" y="174" class="d-chiptext">Progression · Season passes</text>
+            <text x="410" y="200" class="d-chiptext">Missions · Login streaks</text>
+            <text x="410" y="226" class="d-chiptext">Mail · Chests · Rewards</text>
+            <text x="410" y="252" class="d-chiptext">Guilds · Leaderboard events</text>
+            <text x="410" y="278" class="d-chiptext">Moderation · Bans</text>
+            <text x="410" y="304" class="d-chiptext">Live updates · Diagnostics</text>
+          </g>
+
+          <g class="d-node d-store">
+            <rect x="270" y="360" width="280" height="56" rx="8"></rect>
+            <text x="410" y="384" class="d-title">UGS Data</text>
+            <text x="410" y="402" class="d-sub">Cloud Save · Economy · Leaderboards</text>
+          </g>
+
+          <g class="d-node d-game">
+            <rect x="690" y="52" width="218" height="66" rx="8"></rect>
+            <text x="799" y="80" class="d-title">One State</text>
+            <text x="799" y="98" class="d-sub">open world · Kashkha Pass</text>
+          </g>
+          <g class="d-node d-game">
+            <rect x="690" y="152" width="218" height="66" rx="8"></rect>
+            <text x="799" y="180" class="d-title">CUBEX</text>
+            <text x="799" y="198" class="d-sub">strategy · dedicated servers</text>
+          </g>
+          <g class="d-node d-game">
+            <rect x="690" y="252" width="218" height="66" rx="8"></rect>
+            <text x="799" y="280" class="d-title">KEMA</text>
+            <text x="799" y="298" class="d-sub">card game · Pharaoh's Pass</text>
+          </g>
+
+          <g class="d-legend">
+            <text x="690" y="360" class="d-legend-h">One backend</text>
+            <text x="690" y="382">3 games on the same core</text>
+            <text x="690" y="402">game-only logic in its own module</text>
+          </g>
+        </svg>
+        <figcaption>Simplified view of the shared live-services layer and the games built on it.</figcaption>
+      </figure>
+
+      <!-- what it covers -->
+      <details class="more">
+        <summary><span>See what it covers</span><em>8</em></summary>
+        <div class="it-grid">
+        <article class="it-card">
+          <h3><span class="it-icon">🎛️</span> Live Config, No Build</h3>
+          <p>Catalogs, prices and seasons live in Remote Config. A change detector fingerprints them on download
+             and pushes the delta to connected players about a second after a deploy — from the dashboard, the
+             admin window or CI.</p>
+        </article>
+        <article class="it-card">
+          <h3><span class="it-icon">🎟️</span> Seasons &amp; Passes</h3>
+          <p>Free and premium tracks with pass XP, claim one or claim all, premium unlocks and season
+             countdowns. Shipped three ways: One State's Kashkha Pass, CUBEX's cup ladder and KEMA's Pharaoh's Pass.</p>
+        </article>
+        <article class="it-card">
+          <h3><span class="it-icon">📜</span> Missions &amp; Quests</h3>
+          <p>Daily, weekly, monthly and one-off goals. Progress comes from stats the game server reports, not
+             from the client, and rerolls are price-guarded so they can't be farmed.</p>
+        </article>
+        <article class="it-card">
+          <h3><span class="it-icon">📅</span> Retention Loops</h3>
+          <p>Login streaks and daily gifts, mail with send and expiry windows, chests whose contents can be
+             previewed, and a timed guest trial that nudges players to link an account.</p>
+        </article>
+        <article class="it-card">
+          <h3><span class="it-icon">💰</span> Economy &amp; Store</h3>
+          <p>Wallets and inventory owned by the server, first-purchase and limited-time offers, IAP, and
+             rewarded-ad placements drawing from weighted reward pools. Purchases validated server-side
+             (cap, unknown item, insufficient funds).</p>
+        </article>
+        <article class="it-card">
+          <h3><span class="it-icon">🏆</span> Competitive &amp; Social</h3>
+          <p>Guilds with shared missions and guild XP, global, regional and country leaderboards, and scheduled
+             resets that mail podium and rank-bracket rewards to every winner.</p>
+        </article>
+        <article class="it-card">
+          <h3><span class="it-icon">🛡️</span> Ops &amp; Moderation</h3>
+          <p>A Unity editor admin window for the live game: inspect and edit players, edit catalogs with
+             art previews, ban, bulk-delete test accounts, author matchmaking rules and watch match diagnostics.</p>
+        </article>
+        <article class="it-card">
+          <h3><span class="it-icon">📈</span> Observability &amp; Cost</h3>
+          <p>Per-endpoint call stats, crash reports tagged with the last backend call, opt-in usage reports and
+             slow-call logging. Cut a store purchase from ~12 backend requests to 2.</p>
+        </article>
+        </div>
+      </details>
+
+      <figure class="lo-shot">
+        <div class="lo-shot-row">
+          <button type="button" class="lo-zoom" aria-label="Zoom in on KEMA daily gifts">
+            <img src="assets/covers/kema/06-daily-gifts.jpg" alt="KEMA daily gifts login-streak calendar" loading="lazy">
+          </button>
+          <button type="button" class="lo-zoom" aria-label="Zoom in on KEMA quests">
+            <img src="assets/covers/kema/07-quests.jpg" alt="KEMA daily, weekly and monthly quests" loading="lazy">
+          </button>
+          <button type="button" class="lo-zoom" aria-label="Zoom in on KEMA Pharaoh's Pass">
+            <img src="assets/covers/kema/08-pharaohs-pass.jpg" alt="KEMA Pharaoh's Pass season track" loading="lazy">
+          </button>
+        </div>
+        <figcaption>The same layer, on screen: KEMA's login-streak calendar, daily/weekly/monthly quests and Pharaoh's Pass — captured from the running build.</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- IT & Infrastructure Section -->
+  <section id="it" class="section it-section">
+    <div class="container">
+      <h2 class="section-title">IT &amp; <span>Infrastructure</span></h2>
+      <p class="section-sub">
+        Before the games, and alongside them — nine years running a corporate Windows Server
+        environment end to end. Sole administrator, 2 servers, 20–30 workstations.
+      </p>
+
+      <div class="it-headline">
+        <div class="it-head-meta">
+          <span class="it-role">IT Specialist</span>
+          <span class="it-org">Elfath Group</span>
+          <span class="it-period">Aug 2013 – Jan 2023</span>
+        </div>
+        <p class="it-head-desc">
+          I designed the domain, built the servers, wrote the policies, held the perimeter, and
+          supported every user on top of it. No team to escalate to — if it broke, it was mine.
+        </p>
+      </div>
+
+      <!-- Architecture diagram -->
+      <figure class="it-diagram">
+        <svg viewBox="0 0 920 470" role="img" aria-labelledby="it-diagram-title it-diagram-desc">
+          <title id="it-diagram-title">Elfath Group network architecture</title>
+          <desc id="it-diagram-desc">
+            Internet reaches a MikroTik firewall acting as gateway, which feeds the LAN switch.
+            The switch connects a Hyper-V host running the domain controller with Active Directory,
+            DNS, DHCP, WSUS, WDS and file services; a second server running Exchange; and 20 to 30
+            domain-joined workstations. Bitdefender GravityZone covers all servers and workstations.
+          </desc>
+
+          <defs>
+            <marker id="it-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#3f5068"></path>
+            </marker>
+            <linearGradient id="it-srv" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#132033"></stop>
+              <stop offset="1" stop-color="#0d1622"></stop>
+            </linearGradient>
+          </defs>
+
+          <!-- links -->
+          <g class="d-link" stroke="#3f5068" stroke-width="1.6" fill="none" marker-end="url(#it-arrow)">
+            <path d="M92 64 L212 64"></path>
+            <path d="M300 88 L300 128"></path>
+            <path d="M300 176 L300 214"></path>
+            <path d="M232 238 L142 238"></path>
+            <path d="M368 238 L470 238"></path>
+            <path d="M300 300 L300 344"></path>
+          </g>
+
+          <!-- internet -->
+          <g class="d-node d-ext">
+            <rect x="12" y="42" width="80" height="44" rx="8"></rect>
+            <text x="52" y="70">Internet</text>
+          </g>
+
+          <!-- firewall -->
+          <g class="d-node d-fw">
+            <rect x="212" y="42" width="176" height="46" rx="8"></rect>
+            <text x="300" y="63" class="d-title">MikroTik Firewall</text>
+            <text x="300" y="79" class="d-sub">gateway · access control · filtering</text>
+          </g>
+
+          <!-- switch -->
+          <g class="d-node d-sw">
+            <rect x="212" y="128" width="176" height="48" rx="8"></rect>
+            <text x="300" y="149" class="d-title">LAN Switch</text>
+            <text x="300" y="165" class="d-sub">DHCP-addressed segment</text>
+          </g>
+
+          <!-- host server (hyper-v) -->
+          <g class="d-node d-host">
+            <rect x="232" y="214" width="136" height="86" rx="8" fill="url(#it-srv)"></rect>
+            <text x="300" y="236" class="d-title">Server 1</text>
+            <text x="300" y="252" class="d-sub">Hyper-V host</text>
+            <text x="300" y="274" class="d-chiptext">AD DS · DNS · DHCP</text>
+            <text x="300" y="290" class="d-chiptext">GPO · WSUS · WDS · Files</text>
+          </g>
+
+          <!-- exchange -->
+          <g class="d-node d-mail">
+            <rect x="470" y="214" width="150" height="86" rx="8" fill="url(#it-srv)"></rect>
+            <text x="545" y="236" class="d-title">Server 2</text>
+            <text x="545" y="252" class="d-sub">Exchange Server</text>
+            <text x="545" y="274" class="d-chiptext">mailboxes · mail flow</text>
+            <text x="545" y="290" class="d-chiptext">transport rules · OWA</text>
+          </g>
+
+          <!-- file shares callout -->
+          <g class="d-node d-files">
+            <rect x="12" y="214" width="130" height="48" rx="8"></rect>
+            <text x="77" y="235" class="d-title">Dept. Shares</text>
+            <text x="77" y="251" class="d-sub">group-based NTFS ACLs</text>
+          </g>
+
+          <!-- workstations -->
+          <g class="d-node d-clients">
+            <rect x="160" y="344" width="280" height="62" rx="8"></rect>
+            <text x="300" y="368" class="d-title">20–30 Workstations</text>
+            <text x="300" y="386" class="d-sub">domain-joined · GPO-managed · WDS-imaged</text>
+          </g>
+
+          <!-- endpoint security band -->
+          <g class="d-node d-av">
+            <rect x="470" y="330" width="150" height="76" rx="8"></rect>
+            <text x="545" y="356" class="d-title">GravityZone</text>
+            <text x="545" y="374" class="d-sub">central policy</text>
+            <text x="545" y="390" class="d-sub">detection · quarantine</text>
+          </g>
+          <path class="d-cover" d="M470 368 L448 368 L448 375 L440 375" stroke="#a855f7"
+                stroke-width="1.4" stroke-dasharray="4 4" fill="none"></path>
+          <path class="d-cover" d="M470 350 L448 350 L448 262 L368 262" stroke="#a855f7"
+                stroke-width="1.4" stroke-dasharray="4 4" fill="none"></path>
+
+          <!-- legend -->
+          <g class="d-legend">
+            <text x="660" y="60" class="d-legend-h">Scale</text>
+            <text x="660" y="82">2 servers</text>
+            <text x="660" y="102">20–30 workstations</text>
+            <text x="660" y="122">1 administrator — me</text>
+            <text x="660" y="158" class="d-legend-h">Span</text>
+            <text x="660" y="180">Aug 2013 – Jan 2023</text>
+          </g>
+        </svg>
+        <figcaption>Network and server layout I owned at Elfath Group, redrawn from the production setup.</figcaption>
+      </figure>
+
+      <!-- stack grid -->
+      <details class="more">
+        <summary><span>See the full stack</span><em>10</em></summary>
+        <div class="it-grid">
+
+        <article class="it-card">
+          <h3><span class="it-icon">🗂️</span> Active Directory</h3>
+          <p>Built the domain from scratch — forest and domain setup, an OU tree mapped to the
+             company's departments, security groups, and delegated rights. Replaced scattered local
+             accounts with one managed identity per person.</p>
+        </article>
+
+        <article class="it-card">
+          <h3><span class="it-icon">🌐</span> DNS &amp; DHCP</h3>
+          <p>AD-integrated zones with forwarders and scavenging, plus DHCP scopes, reservations and
+             options. Ended the static-IP collisions and the per-machine network fiddling.</p>
+        </article>
+
+        <article class="it-card">
+          <h3><span class="it-icon">📜</span> Group Policy</h3>
+          <p>The policy baseline: password and lockout rules, desktop and security lockdown, mapped
+             drives and printers, software deployment, targeted per OU with security and WMI filtering.</p>
+        </article>
+
+        <article class="it-card">
+          <h3><span class="it-icon">✉️</span> Exchange Server</h3>
+          <p>Company mail brought in-house — mailbox databases, mail flow and connectors, distribution
+             lists, shared mailboxes, transport rules, and OWA access.</p>
+        </article>
+
+        <article class="it-card">
+          <h3><span class="it-icon">🔐</span> Folder Security</h3>
+          <p>A least-privilege share model on NTFS: department-scoped shares, ACLs granted to groups
+             rather than individuals, and auditing so access to sensitive directories was traceable.</p>
+        </article>
+
+        <article class="it-card">
+          <h3><span class="it-icon">🩹</span> WSUS</h3>
+          <p>Centralised patching with computer groups and staged approvals, so updates were piloted
+             and tracked rather than left to each machine to sort out alone.</p>
+        </article>
+
+        <article class="it-card">
+          <h3><span class="it-icon">💽</span> WDS</h3>
+          <p>Network OS deployment from a standard image. A new or wiped machine PXE-boots and comes
+             back a working, domain-joined workstation — no manual install, no drift between desktops.</p>
+        </article>
+
+        <article class="it-card">
+          <h3><span class="it-icon">🧱</span> Hyper-V</h3>
+          <p>Server roles run as virtual machines — sized, switched and checkpointed, so changes could
+             be tested and rolled back instead of gambling with live services.</p>
+        </article>
+
+        <article class="it-card">
+          <h3><span class="it-icon">🛡️</span> MikroTik Firewall</h3>
+          <p>The internet gateway. Per-user and per-group rules deciding who got out at all, and
+             content and service filtering deciding what they could reach once they did.</p>
+        </article>
+
+        <article class="it-card">
+          <h3><span class="it-icon">🦠</span> Bitdefender GravityZone</h3>
+          <p>Endpoint protection pushed to every machine from one console — policies by group,
+             detections and quarantine monitored centrally, remediation handled from the same place.</p>
+        </article>
+
+        </div>
+      </details>
+
+      <div class="it-footer">
+        <p class="it-note">
+          <strong>On evidence:</strong> this environment was production, and its screenshots aren't
+          mine to publish. So I'm rebuilding the stack as a documented Hyper-V lab — architecture,
+          build scripts, and the policy baseline — and publishing that instead. In progress.
+        </p>
+        <div class="it-actions">
+          <a href="cv/it-cv.html" class="btn btn-primary" target="_blank" rel="noopener">View IT CV</a>
+          <a href="#contact" class="btn btn-outline">Talk Infrastructure</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Skills &amp; <span>Expertise</span></h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3><span class="cat-icon">🎮</span> Game Engines</h3>
+          <div class="skill-levels">
+            <div class="skill-row" data-level="5">
+              <span class="skill-name">Unity</span>
+              <span class="skill-tier t-primary">Primary</span>
+              <span class="skill-pips" aria-hidden="true"></span>
+              <span class="skill-note">Ships nearly all of my work — C# gameplay, tools &amp; UGS backends</span>
+            </div>
+            <div class="skill-row" data-level="2">
+              <span class="skill-name">Unreal Engine</span>
+              <span class="skill-tier t-working">Working</span>
+              <span class="skill-pips" aria-hidden="true"></span>
+              <span class="skill-note">C++ and Blueprints — jam titles and coursework</span>
+            </div>
           </div>
         </div>
-
-        <div class="pub-card wip">
-          <div class="pub-cover">
-            <img src="assets/covers/project-clash.png" alt="Project Clash key art" loading="lazy">
-            <span class="pub-number">15</span>
-            <span class="pub-flag">In Development</span>
-          </div>
-          <div class="pub-body">
-            <h3>Project Clash</h3>
-            <p class="pub-desc">A multiplayer VR card battler in the spirit of Clash Royale — draw from your deck, deploy units down the lanes and break the opposing towers, played room-scale in VR with networked matches, voice chat and a spectator view.</p>
-            <div class="pub-tags"><span>Unity</span><span>VR / XR</span><span>Multiplayer</span><span>Netcode</span><span>Cards</span></div>
-          </div>
-          <div class="pub-actions">
-            <span class="pub-status">Internal project — not public</span>
-          </div>
-        </div>
-
-        <div class="pub-card wip">
-          <div class="pub-cover">
-            <img src="assets/covers/rabeh.png" alt="Rabeh key art" loading="lazy">
-            <span class="pub-number">16</span>
-            <span class="pub-flag">In Development</span>
-          </div>
-          <div class="pub-body">
-            <h3>Rabeh — رابح</h3>
-            <p class="pub-desc">MENA's first reward-gaming mobile platform. Players work through a daily chain of casual-game quests and unlock real, brand-funded vouchers (Talabat, Carrefour, Amazon, noon…). The economy is fully server-authoritative — the client only ever reports raw gameplay events; Cloud Code evaluates quest progress and mints every coupon.</p>
-            <div class="pub-tags"><span>Unity 6</span><span>Mobile</span><span>UGS</span><span>Cloud Code</span><span>Arabic-Ready</span></div>
-          </div>
-          <div class="pub-actions">
-            <span class="pub-status">Private repository — not public</span>
+        <div class="skill-category">
+          <h3><span class="cat-icon">💻</span> Programming Languages</h3>
+          <div class="skill-levels">
+            <div class="skill-row" data-level="5">
+              <span class="skill-name">C#</span>
+              <span class="skill-tier t-primary">Primary</span>
+              <span class="skill-pips" aria-hidden="true"></span>
+            </div>
+            <div class="skill-row" data-level="4">
+              <span class="skill-name">C++</span>
+              <span class="skill-tier t-advanced">Advanced</span>
+              <span class="skill-pips" aria-hidden="true"></span>
+            </div>
+            <div class="skill-row" data-level="3">
+              <span class="skill-name">Python</span>
+              <span class="skill-tier t-proficient">Proficient</span>
+              <span class="skill-pips" aria-hidden="true"></span>
+            </div>
+            <div class="skill-row" data-level="3">
+              <span class="skill-name">JavaScript</span>
+              <span class="skill-tier t-proficient">Proficient</span>
+              <span class="skill-pips" aria-hidden="true"></span>
+            </div>
+            <div class="skill-row" data-level="2">
+              <span class="skill-name">Java</span>
+              <span class="skill-tier t-working">Working</span>
+              <span class="skill-pips" aria-hidden="true"></span>
+            </div>
           </div>
         </div>
-
-        <div class="pub-card wip">
-          <div class="pub-cover">
-            <img src="https://sanagamesstudio.com/temple_garden_game_poster.png" alt="Temple Garden key art" loading="lazy">
-            <span class="pub-number">17</span>
-            <span class="pub-flag">In Development</span>
-          </div>
-          <div class="pub-body">
-            <h3>Temple Garden</h3>
-            <p class="pub-desc">Mobile simulation game for Sana Games Studio — grow real Egyptian plants within a sacred temple, watering and caring for them to earn Coins and XP, unlock new areas, and expand the temple while surfacing the cultural significance of ancient Egyptian plants.</p>
-            <div class="pub-tags"><span>Unity</span><span>Mobile</span><span>Simulation</span><span>Egyptian Culture</span></div>
-          </div>
-          <div class="pub-actions">
-            <a href="https://sanagamesstudio.com/temple-garden.html" target="_blank" class="pub-btn site">🌐 Website</a>
+        <div class="skill-category">
+          <h3><span class="cat-icon">🧠</span> Soft Skills</h3>
+          <div class="skill-pills">
+            <span class="pill">Problem Solving</span>
+            <span class="pill">Teamwork</span>
+            <span class="pill">Time Management</span>
+            <span class="pill">Communication</span>
+            <span class="pill">Adaptability</span>
           </div>
         </div>
+        <div class="skill-category">
+          <h3><span class="cat-icon">🖥️</span> IT &amp; Infrastructure</h3>
+          <div class="skill-pills">
+            <span class="pill">Active Directory</span>
+            <span class="pill">Group Policy</span>
+            <span class="pill">DNS &amp; DHCP</span>
+            <span class="pill">Exchange Server</span>
+            <span class="pill">WSUS</span>
+            <span class="pill">WDS</span>
+            <span class="pill">Hyper-V</span>
+            <span class="pill">NTFS Security</span>
+            <span class="pill">MikroTik Firewall</span>
+            <span class="pill">Bitdefender GravityZone</span>
+            <span class="pill">PowerShell</span>
+          </div>
+          <p class="skill-cat-note"><a href="#it">See the full infrastructure track →</a></p>
+        </div>
+        <div class="skill-category">
+          <h3><span class="cat-icon">🛠️</span> Specializations</h3>
+          <div class="skill-pills">
+            <span class="pill">Gameplay Mechanics</span>
+            <span class="pill">VR / XR Dev</span>
+            <span class="pill">Narrative Design</span>
+            <span class="pill">AI &amp; Combat Systems</span>
+            <span class="pill">Multiplayer</span>
+            <span class="pill">LiveOps &amp; Live Services</span>
+            <span class="pill">Code Architecture</span>
+          </div>
+          <p class="skill-cat-note"><a href="#liveops">See the LiveOps work →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="pub-card wip">
-          <div class="pub-cover">
-            <img src="assets/covers/kema/kema-cover.jpg" alt="KEMA title screen, lobby and match board" loading="lazy">
-            <span class="pub-number">18</span>
-            <span class="pub-flag">In Development</span>
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="about-grid">
+        <div class="about-avatar-wrap">
+          <div class="avatar-hex">
+            <div class="hex-inner">
+              <img src="https://unavatar.io/github/ahmedafifiabodu" alt="Ahmed Afifi profile photo" class="avatar-photo" loading="lazy">
+            </div>
           </div>
-          <div class="pub-body">
-            <h3>KEMA — The Black Land</h3>
-            <p class="pub-desc">Ancient-Egyptian multiplayer card game for Sana Game Studios. Each player raises a four-level pyramid from land cards under an anti-mirroring rule, over Netcode + Relay. I moved its backend onto our UGS game service — guest and linked accounts, Matchmaker, friends, chat — and built its LiveOps: login streaks, daily/weekly quests, Pharaoh's Pass and a timed-offer store.</p>
-            <div class="pub-tags"><span>Unity 6</span><span>Mobile</span><span>Multiplayer</span><span>UGS</span><span>LiveOps</span></div>
-          </div>
-          <div class="pub-actions">
-            <a href="#liveops" class="pub-btn gameplay">◈ LiveOps</a>
-            <span class="pub-status">Pre-release</span>
+          <div class="about-info-cards">
+            <div class="info-card">
+              <span class="info-icon">📍</span>
+              <span>Nasr City, Cairo, Egypt</span>
+            </div>
+            <div class="info-card">
+              <span class="info-icon">📞</span>
+              <span>+2010-900-23274</span>
+            </div>
+            <div class="info-card">
+              <span class="info-icon">✉️</span>
+              <span>aafifi1988@icloud.com</span>
+            </div>
+            <div class="info-card">
+              <span class="info-icon">🌐</span>
+              <span>English &amp; Arabic</span>
+            </div>
           </div>
         </div>
-
-        <div class="pub-card wip">
-          <div class="pub-cover">
-            <img src="assets/covers/one-state-cover.jpg" alt="One State key art" loading="lazy">
-            <span class="pub-number">19</span>
-            <span class="pub-flag">In Development</span>
-          </div>
-          <div class="pub-body">
-            <h3>One State</h3>
-            <p class="pub-desc">Open-world third-person mobile action game set in a living city with traffic and pedestrians. I built the UMA character-creation wizard and wardrobe, a server-authoritative inventory where weapons, ammo and pickups live in the backend, the login flow and HUD, and the Kashkha Pass — a 30-tier battle pass delivered as an app on the in-game phone.</p>
-            <div class="pub-tags"><span>Unity 6</span><span>Open World</span><span>UGS Economy</span><span>Battle Pass</span><span>Addressables</span></div>
-          </div>
-          <div class="pub-actions">
-            <a href="#liveops" class="pub-btn gameplay">◈ LiveOps</a>
-            <span class="pub-status">Internal</span>
-          </div>
-        </div>
-
-        <div class="pub-card wip">
-          <div class="pub-cover">
-            <img src="assets/covers/cubex-cover.jpg" alt="CUBEX key art" loading="lazy">
-            <span class="pub-number">20</span>
-            <span class="pub-flag">In Development</span>
-          </div>
-          <div class="pub-body">
-            <h3>CUBEX</h3>
-            <p class="pub-desc">Real-time mobile strategy battler — unit, structure and command cards fought on dedicated servers. I own the meta and backend: UGS Matchmaker on Edgegap with reconnect and backfill, server-authoritative card rarities, the cup-ladder pass, missions, guilds, country leaderboards and a data-driven shop, events and mail — all tunable live without a client build.</p>
-            <div class="pub-tags"><span>Unity 6</span><span>Strategy</span><span>Dedicated Servers</span><span>Cloud Code</span><span>LiveOps</span></div>
-          </div>
-          <div class="pub-actions">
-            <a href="#liveops" class="pub-btn gameplay">◈ LiveOps</a>
-            <span class="pub-status">Internal</span>
+        <div class="about-text">
+          <p>
+            Professional game programmer with experience in coding for regulated environments
+            and corporate organizations. My expertise lies in <strong>gaming development</strong>
+            using languages like <strong>C++, C#, Python,</strong> and <strong>JavaScript</strong>.
+          </p>
+          <p>
+            Currently working as a <strong>Game Developer at 2024 Studios</strong>, where I design
+            and program engaging gameplay mechanics, troubleshoot issues, and collaborate with
+            artists to bring game concepts to life.
+          </p>
+          <p>
+            I thrive on crafting immersive experiences — from open-world Unreal adventures
+            to VR interactions and narrative-driven journeys. Every project is a new level to conquer.
+          </p>
+          <div class="about-tags">
+            <span class="tag">Unity</span>
+            <span class="tag">Unreal Engine</span>
+            <span class="tag">C#</span>
+            <span class="tag">C++</span>
+            <span class="tag">Game Design</span>
+            <span class="tag">VR/XR</span>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- Journey Mini-Game Invite -->
+  <section id="journey" class="section">
+    <div class="container">
+      <h2 class="section-title">My <span>Journey</span></h2>
+      <p class="journey-subtitle">Rather than read it — play it. My whole career is a side-scrolling level.</p>
+      <div class="play-invite">
+        <div class="play-invite-art" aria-hidden="true">
+          <span class="pi-gem"></span><span class="pi-gem"></span><span class="pi-gem"></span>
+        </div>
+        <div class="play-invite-body">
+          <h3>Enter the Journey</h3>
+          <p>
+            Walk from 2013 to today across eight zones — land on career pillars, collect
+            the game gems, charge the skill totems, and inspect the trophies in the vault.
+          </p>
+          <ul class="play-invite-keys">
+            <li><kbd>←</kbd> <kbd>→</kbd> move</li>
+            <li><kbd>Space</kbd> jump</li>
+            <li><kbd>Shift</kbd> sprint</li>
+          </ul>
+          <button type="button" class="btn btn-primary" data-mode-switch="game">▶ Play the Portfolio</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1048,7 +1046,7 @@
   <!-- Certificates Section -->
   <section id="certificates" class="section">
     <div class="container">
-      <h2 class="section-title">Certifi<span>cates</span></h2>
+      <h2 class="section-title">My <span>Certificates</span></h2>
       <div class="certs-grid">
         <div class="cert-card" data-cert-image="assets/certs/diploma-game-programming.jpg">
           <div class="cert-icon">🎓</div>
@@ -1156,11 +1154,12 @@
   <!-- Footer -->
   <footer id="footer">
     <div class="container footer-inner">
-      <p>Crafted with <span class="heart">❤️</span> by <strong>Ahmed Afifi</strong> — Game Programmer</p>
-      <p class="footer-copy">© 2025 Ahmed Afifi. All rights reserved.</p>
+      <p>Built by hand by <strong>Ahmed Afifi</strong> &mdash; Game Programmer</p>
+      <p class="footer-copy">&copy; 2025 Ahmed Afifi. All rights reserved.</p>
     </div>
   </footer>
 
+  </main>
   </div>
   <!-- ===== /CLASSIC VIEW ===== -->
 

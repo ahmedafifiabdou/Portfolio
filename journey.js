@@ -20,38 +20,38 @@
 
   /* ── ZONES ──────────────────────────────────────── */
   const ZONES = [
-    { name: 'Spawn Point',        sub: 'Press → to begin', from: 0,    to: 520,   accent: '#00ffa3', sky: ['#04060a', '#0b1220'], decor: 'city'  },
-    { name: 'Foundations',        sub: '2013 – 2023',      from: 520,  to: 2150,  accent: '#00d4ff', sky: ['#050a14', '#13223c'], decor: 'city'  },
-    { name: 'The Dojo — ITI', sub: '2023 – 2024',     from: 2150, to: 3600,  accent: '#f59e0b', sky: ['#100a04', '#2c1c0a'], decor: 'dunes' },
-    { name: 'Training Grounds',   sub: 'Skills & tooling',      from: 3600, to: 4750,  accent: '#a855f7', sky: ['#0b0616', '#1f1139'], decor: 'grid'  },
+    { name: 'Spawn Point',        sub: 'Press → to begin', from: 0,    to: 520,   accent: '#ff7a1a', sky: ['#0f1013', '#0b1220'], decor: 'city'  },
+    { name: 'Foundations',        sub: '2013 – 2023',      from: 520,  to: 2150,  accent: '#6cc4d9', sky: ['#050a14', '#13223c'], decor: 'city'  },
+    { name: 'The Dojo — ITI', sub: '2023 – 2024',     from: 2150, to: 3600,  accent: '#ffc247', sky: ['#100a04', '#2c1c0a'], decor: 'dunes' },
+    { name: 'Training Grounds',   sub: 'Skills & tooling',      from: 3600, to: 4750,  accent: '#a3d977', sky: ['#0b0616', '#1f1139'], decor: 'grid'  },
     { name: 'Warsaw — Futuregames', sub: '2025 – 2026', from: 4750, to: 6650, accent: '#ff6b9d', sky: ['#060a12', '#1a2544'], decor: 'pines' },
-    { name: 'The Studio — 2024 Studios', sub: '2024 – Present', from: 6650, to: 9800, accent: '#00ffa3', sky: ['#04100c', '#0c2b23'], decor: 'neon' },
+    { name: 'The Studio — 2024 Studios', sub: '2024 – Present', from: 6650, to: 9800, accent: '#ff7a1a', sky: ['#04100c', '#0c2b23'], decor: 'neon' },
     { name: 'Trophy Hall',        sub: 'Certifications',        from: 9800, to: 11200,  accent: '#ffd166', sky: ['#0d0a04', '#261e0a'], decor: 'vault' },
-    { name: 'The Beacon',         sub: 'Get in touch',          from: 11200, to: WORLD_W, accent: '#00d4ff', sky: ['#02040a', '#091629'], decor: 'space' },
+    { name: 'The Beacon',         sub: 'Get in touch',          from: 11200, to: WORLD_W, accent: '#6cc4d9', sky: ['#02040a', '#091629'], decor: 'space' },
   ];
 
   /* ── CAREER PILLARS ─────────────────────────────── */
   const MILESTONES = [
     {
-      type: 'career', wx: 620, w: 170, elev: 22, color: '#00ffa3',
+      type: 'career', wx: 620, w: 170, elev: 22, color: '#ff7a1a',
       title: 'IT Specialist', company: 'Elfath Group',
       period: 'Aug 2013 – Jan 2023',
       desc: 'Sole admin of the company IT: built the Active Directory domain, DNS, DHCP and Group Policy baseline, ran Exchange for company mail, WSUS patching and WDS imaging on Hyper-V, locked down file shares with NTFS least privilege, and held the perimeter on a MikroTik firewall with Bitdefender GravityZone on every endpoint. 2 servers, 20–30 workstations, nine years.',
     },
     {
-      type: 'career', wx: 1120, w: 175, elev: 64, color: '#00d4ff',
+      type: 'career', wx: 1120, w: 175, elev: 64, color: '#6cc4d9',
       title: 'Technical Support', company: 'Concentrix',
       period: 'Sep 2022 – Mar 2023',
       desc: 'Provided excellent customer care, resolving issues promptly with consistent follow-up. Maintained positive attitude and fostered empathy for team morale.',
     },
     {
-      type: 'career', wx: 1620, w: 195, elev: 108, color: '#a855f7',
+      type: 'career', wx: 1620, w: 195, elev: 108, color: '#a3d977',
       title: 'Bachelor of CS', company: 'Modern Academy',
       period: 'Sep 2018 – May 2022',
       desc: 'Studied algorithms, data structures, software engineering & programming fundamentals at the Bachelor of Computer Science program.',
     },
     {
-      type: 'career', wx: 2300, w: 205, elev: 132, color: '#f59e0b',
+      type: 'career', wx: 2300, w: 205, elev: 132, color: '#ffc247',
       title: 'Game Programming Diploma', company: 'ITI',
       period: 'Aug 2023 – Jun 2024',
       desc: 'Intensive 9-month professional diploma focused on game development, engine internals (Unity & Unreal), and game programming best practices.',
@@ -63,7 +63,7 @@
       desc: 'Internship at Futuregames in Warsaw, Poland. Digital games in a studio environment, sharpening professional game dev skills.',
     },
     {
-      type: 'career', wx: 6800, w: 200, elev: 94, color: '#00ffa3',
+      type: 'career', wx: 6800, w: 200, elev: 94, color: '#ff7a1a',
       title: 'Game Developer', company: '2024 Studios',
       period: 'Nov 2024 – Present',
       desc: 'Designing & programming engaging gameplay mechanics. Collaborating with artists to bring concepts to life and contributing to multiplayer game development.',
@@ -73,7 +73,7 @@
   /* ── GAME GEMS ──────────────────────────────────── */
   const COLLECTABLES = [
     {
-      type: 'game', wx: 2650, elevBase: 60, offset: 0.0, collected: false, color: '#f59e0b',
+      type: 'game', wx: 2650, elevBase: 60, offset: 0.0, collected: false, color: '#ffc247',
       title: 'Dawn of the Last Seeds', tag: 'Zanga Game Jam', period: 'Mid ITI · 2023',
       itchio: 'https://nourhan-taman.itch.io/dawn-of-the-last-seeds',
       github: 'https://github.com/NourhanToman/ZnaaJam2024',
@@ -81,7 +81,7 @@
       desc: 'In a world of drought, the last three seeds are humanity\'s only hope to survive. Built during the Zanga Game Jam while at ITI.',
     },
     {
-      type: 'game', wx: 2950, elevBase: 108, offset: 1.1, collected: false, color: '#f59e0b',
+      type: 'game', wx: 2950, elevBase: 108, offset: 1.1, collected: false, color: '#ffc247',
       title: 'Righteous Crane', tag: 'Egypt Game Jam', period: 'During ITI · 2023',
       itchio: 'https://mohamed-elkholy.itch.io/righteous-crane',
       github: 'https://github.com/ahmedafifiabodu/Dressrosa',
@@ -89,7 +89,7 @@
       desc: 'Play as the land\'s righteous crane, striving to solve the people\'s problems. Created at the Egypt Game Jam during ITI.',
     },
     {
-      type: 'game', wx: 3250, elevBase: 68, offset: 2.3, collected: false, color: '#f59e0b',
+      type: 'game', wx: 3250, elevBase: 68, offset: 2.3, collected: false, color: '#ffc247',
       title: 'The Kitten & The Hidden', tag: 'Graduation Project', period: 'End of ITI · 2024',
       itchio: 'https://nayrayehya.itch.io/the-kitten-and-the-hidden',
       github: 'https://github.com/1Rooky/The-Kitten-and-The-Hidden',
@@ -138,7 +138,7 @@
       desc: 'Turn-based sci-fi predator game: set traps, drag bodies, evolve new powers. Group Project 2 — the final major project at Futuregames.',
     },
     {
-      type: 'game', wx: 7150, elevBase: 86, offset: 1.4, collected: false, color: '#00ffa3',
+      type: 'game', wx: 7150, elevBase: 86, offset: 1.4, collected: false, color: '#ff7a1a',
       title: 'Prime Press', tag: 'Mobile App', period: '2024 Studios · 2025',
       gplay: 'https://play.google.com/store/apps/details?id=com.PrimePress.PrimePressEKit&hl=en',
       appstore: 'https://apps.apple.com/us/app/prime-press-e-kit/id6743487373',
@@ -157,7 +157,7 @@
     },
     /* — In development at 2024 Studios — */
     {
-      type: 'game', wx: 7750, elevBase: 118, offset: 0.3, collected: false, color: '#f59e0b', wip: true,
+      type: 'game', wx: 7750, elevBase: 118, offset: 0.3, collected: false, color: '#ffc247', wip: true,
       title: 'Tales of Khayaal', tag: 'In Development', period: '2024 Studios · 2026',
       coverImg: 'assets/covers/tales-of-khayaal.png',
       links: [
@@ -169,14 +169,14 @@
       desc: 'Narrative action-adventure in the Tales of Khayaal universe by Gould Studio. I build the gameplay systems — abilities & attributes, combat driven by a custom in-editor attack authoring tool, traversal, crowds and a quest system across a living city.',
     },
     {
-      type: 'game', wx: 8050, elevBase: 62, offset: 1.9, collected: false, color: '#a855f7', wip: true,
+      type: 'game', wx: 8050, elevBase: 62, offset: 1.9, collected: false, color: '#a3d977', wip: true,
       title: 'Project Clash', tag: 'In Development', period: '2024 Studios · 2026',
       coverImg: 'assets/covers/project-clash.png',
       note: 'Internal project — not public',
       desc: 'Multiplayer VR card battler in the spirit of Clash Royale. Draw from your deck, deploy units down the lanes and break the opposing towers — room-scale in VR, with networked matches, voice chat and a spectator view.',
     },
     {
-      type: 'game', wx: 8350, elevBase: 100, offset: 2.7, collected: false, color: '#00d4ff',
+      type: 'game', wx: 8350, elevBase: 100, offset: 2.7, collected: false, color: '#6cc4d9',
       title: 'Backdoor Dilemma', tag: 'Released · iOS', period: '2024 Studios · 2026',
       coverImg: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a8/26/4f/a8264fb9-9928-f340-acf5-953ed5755670/Screenshot_20260802-183916.jpg/1286x594bb.webp',
       note: 'Google Play — coming soon',
@@ -195,7 +195,7 @@
       desc: 'Server-authoritative clan, chat and voice system for Unity 6 on Unity Gaming Services. Cloud Code owns every mutation — roles, invites, moderation, leaderboards and Vivox voice — shipped as a UPM package with Play Mode tests run against the live backend.',
     },
     {
-      type: 'game', wx: 8800, elevBase: 82, offset: 2.1, collected: false, color: '#00ffa3', role: 'Personal',
+      type: 'game', wx: 8800, elevBase: 82, offset: 2.1, collected: false, color: '#ff7a1a', role: 'Personal',
       title: 'NEON COIL', tag: 'Open Source · MIT', period: 'Released Aug 2026',
       coverImg: 'assets/covers/neon-coil-cover.png',
       links: [
@@ -219,14 +219,14 @@
       desc: "Ancient-Egyptian multiplayer card game: raise a four-level pyramid from land cards without mirroring your rival. I moved it onto our UGS game service — accounts, Matchmaker, friends, chat — and built its LiveOps: login streaks, quests, Pharaoh's Pass and a timed-offer store.",
     },
     {
-      type: 'game', wx: 9400, elevBase: 116, offset: 2.2, collected: false, color: '#f59e0b', wip: true,
+      type: 'game', wx: 9400, elevBase: 116, offset: 2.2, collected: false, color: '#ffc247', wip: true,
       title: 'One State', tag: 'In Development', period: '2024 Studios · 2026',
       coverImg: 'assets/covers/one-state-cover.jpg',
       note: 'Internal project — not public',
       desc: 'Open-world third-person mobile action in a living city. UMA character creation, a server-authoritative inventory for weapons, ammo and pickups, and the Kashkha Pass — a 30-tier battle pass delivered as an app on the in-game phone.',
     },
     {
-      type: 'game', wx: 9650, elevBase: 66, offset: 1.5, collected: false, color: '#a855f7', wip: true,
+      type: 'game', wx: 9650, elevBase: 66, offset: 1.5, collected: false, color: '#a3d977', wip: true,
       title: 'CUBEX', tag: 'In Development', period: '2024 Studios · 2026',
       coverImg: 'assets/covers/cubex-cover.jpg',
       note: 'Internal project — not public',
@@ -237,7 +237,7 @@
   /* ── SKILL TOTEMS ───────────────────────────────── */
   const TOTEMS = [
     {
-      type: 'totem', wx: 3800, h: 150, color: '#00d4ff', charge: 0, active: false,
+      type: 'totem', wx: 3800, h: 150, color: '#6cc4d9', charge: 0, active: false,
       title: 'Game Engines', icon: '🎮',
       bars: [
         { label: 'Unity', tier: 'Primary', level: 5 },
@@ -245,7 +245,7 @@
       ],
     },
     {
-      type: 'totem', wx: 4100, h: 190, color: '#00ffa3', charge: 0, active: false,
+      type: 'totem', wx: 4100, h: 190, color: '#ff7a1a', charge: 0, active: false,
       title: 'Programming Languages', icon: '💻',
       bars: [
         { label: 'C#', tier: 'Primary', level: 5 },
@@ -256,7 +256,7 @@
       ],
     },
     {
-      type: 'totem', wx: 4400, h: 165, color: '#a855f7', charge: 0, active: false,
+      type: 'totem', wx: 4400, h: 165, color: '#a3d977', charge: 0, active: false,
       title: 'Specializations', icon: '🛠️',
       pills: ['Gameplay Mechanics', 'VR / XR Dev', 'Narrative Design', 'AI & Combat Systems', 'Multiplayer', 'LiveOps & Live Services', 'Code Architecture'],
     },
@@ -266,7 +266,7 @@
       pills: ['Problem Solving', 'Teamwork', 'Time Management', 'Communication', 'Adaptability'],
     },
     {
-      type: 'totem', wx: 3520, h: 175, color: '#f59e0b', charge: 0, active: false,
+      type: 'totem', wx: 3520, h: 175, color: '#ffc247', charge: 0, active: false,
       title: 'IT & Infrastructure', icon: '🖥️',
       pills: ['Active Directory', 'Group Policy', 'DNS & DHCP', 'Exchange Server', 'WSUS', 'WDS', 'Hyper-V', 'NTFS Security', 'MikroTik Firewall', 'Bitdefender GravityZone'],
     },
@@ -281,26 +281,26 @@
       img: 'assets/certs/diploma-game-programming.jpg',
     },
     {
-      type: 'cert', wx: 10350, found: false, color: '#00d4ff', icon: '🚀',
+      type: 'cert', wx: 10350, found: false, color: '#6cc4d9', icon: '🚀',
       title: '2024 NASA Space Apps Challenge', issuer: 'NASA',
       period: 'Issued Oct 2024', skills: 'Game Development · Project Management',
       img: 'assets/certs/nasa-space-apps-2024.jpg',
     },
     {
-      type: 'cert', wx: 10650, found: false, color: '#a855f7', icon: '🏆',
+      type: 'cert', wx: 10650, found: false, color: '#a3d977', icon: '🏆',
       title: 'ACT 1: Rational Game Design', issuer: 'Ubisoft – Game Creators’ Odyssey',
       period: 'May 2024', skills: 'Credential ID 106197-00002-08651',
       img: 'assets/certs/ubisoft-act1-rational-game-design.jpg',
     },
     {
-      type: 'cert', wx: 10950, found: false, color: '#a855f7', icon: '🏆',
+      type: 'cert', wx: 10950, found: false, color: '#a3d977', icon: '🏆',
       title: 'ACT 2: Rational Game Design', issuer: 'Ubisoft – Game Creators’ Odyssey',
       period: 'June 2024', skills: 'Credential ID 106197-00010-08672',
       img: 'assets/certs/ubisoft-act2-rational-game-design.jpg',
     },
   ];
 
-  const BEACON = { wx: 11600, color: '#00d4ff', reached: false };
+  const BEACON = { wx: 11600, color: '#6cc4d9', reached: false };
 
   const ALL_PLATFORMS = [...MILESTONES];
 
@@ -440,7 +440,7 @@
     if (!hud.toasts) return;
     const el = document.createElement('div');
     el.className = 'hud-toast';
-    el.style.setProperty('--tc', color || '#00ffa3');
+    el.style.setProperty('--tc', color || '#ff7a1a');
     el.innerHTML =
       `<span class="hud-toast-icon">${icon || '◆'}</span>` +
       `<span><span class="hud-toast-label">${escapeHtml(label)}</span><br>` +
@@ -533,7 +533,7 @@
 
   function beaconCard() {
     return `
-      <div class="jm-card" style="--mc:#00d4ff;--mc-rgb:0,212,255">
+      <div class="jm-card" style="--mc:#6cc4d9;--mc-rgb:108,196,217">
         <div class="jm-left">
           <span class="jm-date">End of the line</span>
           <h3 class="jm-title">📡 Signal Beacon</h3>
@@ -1113,7 +1113,7 @@
   function drawGround() {
     const gY = gndY();
     const { accent } = skyAt(camX + W / 2);
-    ctx.fillStyle = '#05080e';
+    ctx.fillStyle = '#0f1013';
     ctx.fillRect(0, gY, W, H - gY);
 
     ctx.save();
@@ -1171,7 +1171,7 @@
       ctx.font = 'bold 12px "Share Tech Mono",monospace';
       ctx.textAlign = 'center';
       ctx.fillText(m.title, sx + m.w / 2, py - 20);
-      ctx.fillStyle = 'rgba(180,210,255,0.6)';
+      ctx.fillStyle = 'rgba(230,225,215,0.6)';
       ctx.font = '10px "Share Tech Mono",monospace';
       ctx.fillText(m.company, sx + m.w / 2, py - 8);
       ctx.restore();
@@ -1237,7 +1237,7 @@
       ctx.fillText(t.title, sx, topY - 40);
       if (!t.active) {
         ctx.shadowBlur = 0;
-        ctx.fillStyle = 'rgba(180,210,255,0.5)';
+        ctx.fillStyle = 'rgba(230,225,215,0.5)';
         ctx.font = '9px "Share Tech Mono",monospace';
         ctx.fillText(t.charge > 0 ? `charging ${Math.round(t.charge * 100)}%` : 'stand here to charge', sx, topY - 28);
       }
@@ -1329,7 +1329,7 @@
     ctx.font = 'bold 14px "Share Tech Mono",monospace';
     ctx.fillText('SIGNAL BEACON', sx, gY - h - 34);
     ctx.shadowBlur = 0;
-    ctx.fillStyle = 'rgba(180,210,255,0.6)';
+    ctx.fillStyle = 'rgba(230,225,215,0.6)';
     ctx.font = '10px "Share Tech Mono",monospace';
     ctx.fillText('Walk up to open the channel', sx, gY - h - 20);
     ctx.restore();
@@ -1467,7 +1467,7 @@
     }
 
     const bg = ctx.createLinearGradient(-8, -32, 9, -16);
-    bg.addColorStop(0, '#00ffa3'); bg.addColorStop(1, '#00b8d9');
+    bg.addColorStop(0, '#ff7a1a'); bg.addColorStop(1, '#00b8d9');
     ctx.fillStyle = bg; ctx.fillRect(-9, -32, 18, 16);
 
     ctx.fillStyle = '#00e090';
@@ -1483,7 +1483,7 @@
     ctx.fillStyle = '#221500'; ctx.fillRect(-7, -45, 14, 4);
     ctx.fillStyle = '#111';
     ctx.fillRect(-3, -39, 3, 3); ctx.fillRect(3, -39, 3, 3);
-    ctx.fillStyle = '#00ffa3';
+    ctx.fillStyle = '#ff7a1a';
     ctx.fillRect(-2, -38, 1, 1); ctx.fillRect(4, -38, 1, 1);
 
     ctx.restore();
@@ -1495,10 +1495,10 @@
     const narrow = W < 620;
 
     const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#04060a'); g.addColorStop(1, '#0c1020');
+    g.addColorStop(0, '#0f1013'); g.addColorStop(1, '#0c1020');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-    ctx.strokeStyle = 'rgba(0,255,163,0.03)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(255,122,26,0.03)'; ctx.lineWidth = 1;
     for (let x = 0; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 0; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
@@ -1518,18 +1518,18 @@
 
     ctx.save();
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(136,146,164,0.7)';
+    ctx.fillStyle = 'rgba(154,154,166,0.7)';
     ctx.font = `${narrow ? 11 : 13}px "Share Tech Mono",monospace`;
     ctx.fillText('AHMED AFIFI — GAME PROGRAMMER', W / 2, y(30));
 
-    ctx.shadowBlur = 30 * pulse; ctx.shadowColor = '#00ffa3';
-    ctx.fillStyle = '#00ffa3';
+    ctx.shadowBlur = 30 * pulse; ctx.shadowColor = '#ff7a1a';
+    ctx.fillStyle = '#ff7a1a';
     ctx.font = `bold ${Math.max(24, Math.min(56, Math.round(W * (narrow ? 0.072 : 0.042))))}px "Share Tech Mono",monospace`;
     ctx.fillText('THE PORTFOLIO RUN', W / 2, y(80));
     ctx.restore();
 
     ctx.save();
-    ctx.strokeStyle = 'rgba(0,255,163,0.3)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(255,122,26,0.3)'; ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(W / 2 - (narrow ? 110 : 170), y(104));
     ctx.lineTo(W / 2 + (narrow ? 110 : 170), y(104));
@@ -1537,7 +1537,7 @@
     ctx.restore();
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(136,146,164,0.75)';
+    ctx.fillStyle = 'rgba(154,154,166,0.75)';
     ctx.font = `${narrow ? 10 : 12}px "Share Tech Mono",monospace`;
     ctx.fillText(`Eight zones · 2013 to today · ${COLLECTABLES.length} projects to collect`, W / 2, y(136));
     ctx.fillText('← → move  ·  Space jump  ·  Shift sprint  ·  Esc exits', W / 2, y(160));
@@ -1556,21 +1556,21 @@
     introBtns.skip  = { x: bx2, y: by2, w: btnW, h: btnH };
 
     ctx.save();
-    ctx.shadowBlur = 20 * pulse; ctx.shadowColor = '#00ffa3';
-    ctx.fillStyle = '#00ffa3';
+    ctx.shadowBlur = 20 * pulse; ctx.shadowColor = '#ff7a1a';
+    ctx.fillStyle = '#ff7a1a';
     ctx.beginPath(); ctx.roundRect(bx1, by, btnW, btnH, 6); ctx.fill();
     ctx.restore();
-    ctx.fillStyle = '#04060a';
+    ctx.fillStyle = '#0f1013';
     ctx.font = 'bold 16px "Share Tech Mono",monospace';
     ctx.textAlign = 'center';
     ctx.fillText('▶  PRESS START', bx1 + btnW / 2, by + btnH * 0.62);
 
     ctx.save();
-    ctx.strokeStyle = 'rgba(136,146,164,0.35)'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(154,154,166,0.35)'; ctx.lineWidth = 1.5;
     ctx.fillStyle = 'rgba(255,255,255,0.03)';
     ctx.beginPath(); ctx.roundRect(bx2, by2, btnW, btnH, 6); ctx.fill(); ctx.stroke();
     ctx.restore();
-    ctx.fillStyle = 'rgba(136,146,164,0.7)';
+    ctx.fillStyle = 'rgba(154,154,166,0.7)';
     ctx.font = '14px "Share Tech Mono",monospace';
     ctx.fillText('📄  Read as a page', bx2 + btnW / 2, by2 + btnH * 0.62);
   }
