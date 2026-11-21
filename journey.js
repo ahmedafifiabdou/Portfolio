@@ -5,6 +5,13 @@
 (function () {
   'use strict';
 
+  /* canvas text never triggers webfont loading on its own */
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('800 40px "Bricolage Grotesque"');
+    document.fonts.load('12px "JetBrains Mono"');
+    document.fonts.load('bold 12px "JetBrains Mono"');
+  }
+
   const canvas = document.getElementById('journey-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -951,7 +958,7 @@
       ctx.save();
       ctx.textAlign = 'center';
       ctx.fillStyle = `rgba(${rgb},0.75)`;
-      ctx.font = '10px "Share Tech Mono",monospace';
+      ctx.font = '10px "JetBrains Mono",monospace';
       ctx.fillText(z.name.toUpperCase(), sx, gY - sh * 0.62 - 10);
       ctx.restore();
     }
@@ -1168,11 +1175,11 @@
       ctx.save();
       ctx.shadowBlur = 6; ctx.shadowColor = m.color;
       ctx.fillStyle = m.color;
-      ctx.font = 'bold 12px "Share Tech Mono",monospace';
+      ctx.font = 'bold 12px "JetBrains Mono",monospace';
       ctx.textAlign = 'center';
       ctx.fillText(m.title, sx + m.w / 2, py - 20);
       ctx.fillStyle = 'rgba(230,225,215,0.6)';
-      ctx.font = '10px "Share Tech Mono",monospace';
+      ctx.font = '10px "JetBrains Mono",monospace';
       ctx.fillText(m.company, sx + m.w / 2, py - 8);
       ctx.restore();
     }
@@ -1233,12 +1240,12 @@
       ctx.textAlign = 'center';
       ctx.shadowBlur = 6; ctx.shadowColor = t.color;
       ctx.fillStyle = t.active ? t.color : `rgba(${rgb},0.7)`;
-      ctx.font = 'bold 11px "Share Tech Mono",monospace';
+      ctx.font = 'bold 11px "JetBrains Mono",monospace';
       ctx.fillText(t.title, sx, topY - 40);
       if (!t.active) {
         ctx.shadowBlur = 0;
         ctx.fillStyle = 'rgba(230,225,215,0.5)';
-        ctx.font = '9px "Share Tech Mono",monospace';
+        ctx.font = '9px "JetBrains Mono",monospace';
         ctx.fillText(t.charge > 0 ? `charging ${Math.round(t.charge * 100)}%` : 'stand here to charge', sx, topY - 28);
       }
       ctx.restore();
@@ -1274,7 +1281,7 @@
       ctx.save();
       ctx.textAlign = 'center';
       ctx.fillStyle = t.found ? t.color : `rgba(${rgb},0.55)`;
-      ctx.font = 'bold 10px "Share Tech Mono",monospace';
+      ctx.font = 'bold 10px "JetBrains Mono",monospace';
       const words = t.title.split(' ');
       const mid = Math.ceil(words.length / 2);
       ctx.fillText(words.slice(0, mid).join(' '), sx, gY - pedH - 62 + bob);
@@ -1326,13 +1333,25 @@
     ctx.textAlign = 'center';
     ctx.shadowBlur = 8; ctx.shadowColor = BEACON.color;
     ctx.fillStyle = BEACON.color;
-    ctx.font = 'bold 14px "Share Tech Mono",monospace';
+    ctx.font = 'bold 14px "JetBrains Mono",monospace';
     ctx.fillText('SIGNAL BEACON', sx, gY - h - 34);
     ctx.shadowBlur = 0;
     ctx.fillStyle = 'rgba(230,225,215,0.6)';
-    ctx.font = '10px "Share Tech Mono",monospace';
+    ctx.font = '10px "JetBrains Mono",monospace';
     ctx.fillText('Walk up to open the channel', sx, gY - h - 20);
     ctx.restore();
+  }
+
+  const artCache = new Map();
+  function gemArt(c) {
+    if (!c.coverImg) return null;
+    let im = artCache.get(c.coverImg);
+    if (!im) {
+      im = new Image();
+      im.src = c.coverImg;
+      artCache.set(c.coverImg, im);
+    }
+    return im.complete && im.naturalWidth ? im : null;
   }
 
   function drawCollectables() {
@@ -1347,7 +1366,7 @@
         ctx.save();
         ctx.globalAlpha = 0.28;
         ctx.fillStyle = c.color;
-        ctx.font = '10px "Share Tech Mono",monospace';
+        ctx.font = '10px "JetBrains Mono",monospace';
         ctx.textAlign = 'center';
         ctx.fillText('✓', sx, topY - 4);
         ctx.strokeStyle = `rgba(${rgb},0.1)`;
@@ -1359,7 +1378,7 @@
 
       const cy = topY + Math.sin(clock * 1.8 + c.offset) * 7;
       const pulse = 0.7 + 0.3 * Math.sin(clock * 2.5 + c.offset);
-      const r = 13;
+      const r = 31;
 
       ctx.save();
       ctx.shadowBlur = 4; ctx.shadowColor = c.color;
@@ -1368,18 +1387,39 @@
       ctx.beginPath(); ctx.moveTo(sx, gndY()); ctx.lineTo(sx, topY + r); ctx.stroke();
       ctx.restore();
 
-      ctx.save();
-      ctx.translate(sx, cy);
-      ctx.rotate(clock * 0.9 + c.offset);
-      ctx.shadowBlur = 20 * pulse; ctx.shadowColor = c.color;
-      ctx.strokeStyle = c.color; ctx.lineWidth = 1.8;
-      ctx.globalAlpha = 0.78 * pulse;
-      ctx.fillStyle = `rgba(${rgb},0.18)`;
-      ctx.beginPath();
-      ctx.moveTo(0, -r); ctx.lineTo(r * 0.65, 0); ctx.lineTo(0, r); ctx.lineTo(-r * 0.65, 0);
-      ctx.closePath();
-      ctx.fill(); ctx.stroke();
-      ctx.restore();
+      const art = gemArt(c);
+      if (art) {
+        /* real project art in a rounded frame, so each gem is recognisably that game */
+        const S = 54;
+        ctx.save();
+        ctx.translate(sx, cy);
+        ctx.rotate(Math.sin(clock * 1.3 + c.offset) * 0.06);
+        ctx.shadowBlur = 16 * pulse; ctx.shadowColor = c.color;
+        ctx.fillStyle = '#0f1013';
+        ctx.beginPath(); ctx.roundRect(-S / 2 - 3, -S / 2 - 3, S + 6, S + 6, 9); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.save();
+        ctx.beginPath(); ctx.roundRect(-S / 2, -S / 2, S, S, 6); ctx.clip();
+        const k = Math.max(S / art.naturalWidth, S / art.naturalHeight);
+        ctx.drawImage(art, -art.naturalWidth * k / 2, -art.naturalHeight * k / 2, art.naturalWidth * k, art.naturalHeight * k);
+        ctx.restore();
+        ctx.strokeStyle = c.color; ctx.lineWidth = 2; ctx.globalAlpha = 0.9;
+        ctx.beginPath(); ctx.roundRect(-S / 2 - 3, -S / 2 - 3, S + 6, S + 6, 9); ctx.stroke();
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.translate(sx, cy);
+        ctx.rotate(clock * 0.9 + c.offset);
+        ctx.shadowBlur = 20 * pulse; ctx.shadowColor = c.color;
+        ctx.strokeStyle = c.color; ctx.lineWidth = 1.8;
+        ctx.globalAlpha = 0.78 * pulse;
+        ctx.fillStyle = `rgba(${rgb},0.18)`;
+        ctx.beginPath();
+        ctx.moveTo(0, -r); ctx.lineTo(r * 0.65, 0); ctx.lineTo(0, r); ctx.lineTo(-r * 0.65, 0);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
 
       /* Unreleased work gets a dashed orbit instead of a solid core, so a glance
          tells you it is still being built. */
@@ -1391,15 +1431,7 @@
         ctx.strokeStyle = c.color;
         ctx.lineWidth = 1.4;
         ctx.setLineDash([4, 5]);
-        ctx.beginPath(); ctx.arc(0, 0, r + 7, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
-      } else {
-        ctx.save();
-        ctx.translate(sx, cy);
-        ctx.globalAlpha = 0.9 * pulse;
-        ctx.shadowBlur = 10; ctx.shadowColor = c.color;
-        ctx.fillStyle = c.color;
-        ctx.beginPath(); ctx.arc(0, 0, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, r + 6, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
       }
 
@@ -1407,11 +1439,11 @@
       ctx.shadowBlur = 5; ctx.shadowColor = c.color;
       ctx.fillStyle = c.color;
       ctx.globalAlpha = 0.9;
-      ctx.font = 'bold 10px "Share Tech Mono",monospace';
+      ctx.font = 'bold 10px "JetBrains Mono",monospace';
       ctx.textAlign = 'center';
       ctx.fillText(c.title, sx, cy - r - 12);
       ctx.fillStyle = `rgba(${rgb},0.7)`;
-      ctx.font = '9px "Share Tech Mono",monospace';
+      ctx.font = '9px "JetBrains Mono",monospace';
       ctx.fillText(c.tag, sx, cy - r - 2);
       ctx.restore();
     }
@@ -1512,42 +1544,41 @@
 
     /* Compose inside a fixed-height band centred in the window so the title block
        stays together on both short laptops and tall monitors. */
-    const bandH = narrow ? 520 : 470;
+    const bandH = narrow ? 560 : 500;
     const top = Math.max(24, (H - bandH) / 2);
     const y = o => top + o;
 
     ctx.save();
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(154,154,166,0.7)';
-    ctx.font = `${narrow ? 11 : 13}px "Share Tech Mono",monospace`;
-    ctx.fillText('AHMED AFIFI — GAME PROGRAMMER', W / 2, y(30));
+    ctx.font = `${narrow ? 11 : 13}px "JetBrains Mono",monospace`;
+    ctx.fillText('AHMED AFIFI — GAME PROGRAMMER', W / 2, y(8));
 
-    ctx.shadowBlur = 30 * pulse; ctx.shadowColor = '#ff7a1a';
-    ctx.fillStyle = '#ff7a1a';
-    ctx.font = `bold ${Math.max(24, Math.min(56, Math.round(W * (narrow ? 0.072 : 0.042))))}px "Share Tech Mono",monospace`;
-    ctx.fillText('THE PORTFOLIO RUN', W / 2, y(80));
+    ctx.fillStyle = '#f4f2ee';
+    ctx.font = `800 ${Math.max(34, Math.min(84, Math.round(W * (narrow ? 0.11 : 0.06))))}px "Bricolage Grotesque",sans-serif`;
+    ctx.fillText('The Portfolio Run', W / 2, y(96));
     ctx.restore();
 
     ctx.save();
     ctx.strokeStyle = 'rgba(255,122,26,0.3)'; ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(W / 2 - (narrow ? 110 : 170), y(104));
-    ctx.lineTo(W / 2 + (narrow ? 110 : 170), y(104));
+    ctx.moveTo(W / 2 - (narrow ? 110 : 170), y(124));
+    ctx.lineTo(W / 2 + (narrow ? 110 : 170), y(124));
     ctx.stroke();
     ctx.restore();
 
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(154,154,166,0.75)';
-    ctx.font = `${narrow ? 10 : 12}px "Share Tech Mono",monospace`;
-    ctx.fillText(`Eight zones · 2013 to today · ${COLLECTABLES.length} projects to collect`, W / 2, y(136));
-    ctx.fillText('← → move  ·  Space jump  ·  Shift sprint  ·  Esc exits', W / 2, y(160));
+    ctx.font = `${narrow ? 10 : 12}px "JetBrains Mono",monospace`;
+    ctx.fillText(`Eight zones · 2013 to today · ${COLLECTABLES.length} projects to collect`, W / 2, y(156));
+    ctx.fillText('← → move  ·  Space jump  ·  Shift sprint  ·  Esc exits', W / 2, y(180));
 
-    drawCharPixel(W / 2, y(280) + Math.sin(t * 1.4) * 5, 1, 0, false, narrow ? 1.6 : 2.1);
+    drawCharPixel(W / 2, y(306) + Math.sin(t * 1.4) * 5, 1, 0, false, narrow ? 1.6 : 2.1);
 
     const btnW = narrow ? Math.min(260, W * 0.78) : 230;
     const btnH = 50;
     const gap = 16;
-    const by = y(narrow ? 330 : 340);
+    const by = y(narrow ? 356 : 372);
     const bx1 = narrow ? (W / 2 - btnW / 2) : (W / 2 - btnW - gap / 2);
     const bx2 = narrow ? (W / 2 - btnW / 2) : (W / 2 + gap / 2);
     const by2 = narrow ? by + btnH + gap : by;
@@ -1561,7 +1592,7 @@
     ctx.beginPath(); ctx.roundRect(bx1, by, btnW, btnH, 6); ctx.fill();
     ctx.restore();
     ctx.fillStyle = '#0f1013';
-    ctx.font = 'bold 16px "Share Tech Mono",monospace';
+    ctx.font = 'bold 16px "JetBrains Mono",monospace';
     ctx.textAlign = 'center';
     ctx.fillText('▶  PRESS START', bx1 + btnW / 2, by + btnH * 0.62);
 
@@ -1571,7 +1602,7 @@
     ctx.beginPath(); ctx.roundRect(bx2, by2, btnW, btnH, 6); ctx.fill(); ctx.stroke();
     ctx.restore();
     ctx.fillStyle = 'rgba(154,154,166,0.7)';
-    ctx.font = '14px "Share Tech Mono",monospace';
+    ctx.font = '14px "JetBrains Mono",monospace';
     ctx.fillText('📄  Read as a page', bx2 + btnW / 2, by2 + btnH * 0.62);
   }
 
