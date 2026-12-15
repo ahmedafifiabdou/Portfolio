@@ -51,7 +51,7 @@ SELECTED PUBLISHED GAMES / APPS
    Turn-based sci-fi predator game focused on traps, body-dragging, and evolving powers.
 3) Project Trash (Simulation, Game Jam, Unity)
    Fast-paced recycling simulation where players sort accurately under pressure.
-4) Parasozhyt (Shooter, Game Jam, Unreal)
+4) Parasozhyt (Shooter, Game Jam, Unity)
    Body-hopping shooter where survival depends on switching hosts.
 5) Vampire Survival (Survival, Top-Down, Unity)
    Endless-wave survival game with progression and power growth.
