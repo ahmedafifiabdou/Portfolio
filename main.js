@@ -553,11 +553,11 @@ const GAMES_DATA = {  '01': {
   '03': {
     screenshots: [
       'assets/covers/neon-coil-cover.png',
-      'https://raw.githubusercontent.com/ahmedafifiabodu/SnakeGame/master/docs/shot_play.png',
-      'https://raw.githubusercontent.com/ahmedafifiabodu/SnakeGame/master/docs/shot_netplay.png',
-      'https://raw.githubusercontent.com/ahmedafifiabodu/SnakeGame/master/docs/shot_lobby.png',
-      'https://raw.githubusercontent.com/ahmedafifiabodu/SnakeGame/master/docs/shot_options.png',
-      'https://raw.githubusercontent.com/ahmedafifiabodu/SnakeGame/master/docs/shot_menu.png'
+      'https://raw.githubusercontent.com/ahmedafifiabdou/SnakeGame/master/docs/shot_play.png',
+      'https://raw.githubusercontent.com/ahmedafifiabdou/SnakeGame/master/docs/shot_netplay.png',
+      'https://raw.githubusercontent.com/ahmedafifiabdou/SnakeGame/master/docs/shot_lobby.png',
+      'https://raw.githubusercontent.com/ahmedafifiabdou/SnakeGame/master/docs/shot_options.png',
+      'https://raw.githubusercontent.com/ahmedafifiabdou/SnakeGame/master/docs/shot_menu.png'
     ]
   },
   '04': {

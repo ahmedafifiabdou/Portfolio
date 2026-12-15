@@ -91,7 +91,7 @@
       type: 'game', wx: 2950, elevBase: 108, offset: 1.1, collected: false, color: '#ffc247',
       title: 'Righteous Crane', tag: 'Egypt Game Jam', period: 'During ITI · 2023',
       itchio: 'https://mohamed-elkholy.itch.io/righteous-crane',
-      github: 'https://github.com/ahmedafifiabodu/Dressrosa',
+      github: 'https://github.com/ahmedafifiabdou/Dressrosa',
       coverImg: 'https://img.itch.zone/aW1nLzE1MjgxNjM1LnBuZw==/original/lO3Zf5.png',
       desc: 'Play as the land\'s righteous crane, striving to solve the people\'s problems. Created at the Egypt Game Jam during ITI.',
     },
@@ -106,8 +106,8 @@
     {
       type: 'game', wx: 5250, elevBase: 50, offset: 0.5, collected: false, color: '#ff6b9d',
       title: 'Vampire Survival', tag: 'Game Assignment', period: 'Futuregames · 2025',
-      itchio: 'https://ahmedafifiabodu.itch.io/vampire-survival',
-      github: 'https://github.com/ahmedafifiabodu/VampireSurvivors',
+      itchio: 'https://ahmedafifiabdou.itch.io/vampire-survival',
+      github: 'https://github.com/ahmedafifiabdou/VampireSurvivors',
       coverImg: 'https://img.itch.zone/aW1nLzIzNjcxNzY0LnBuZw==/original/JUaJTr.png',
       desc: 'Survive endless waves of enemies, grow your powers, and outlast the night. A game assignment completed at Futuregames Warsaw.',
     },
@@ -132,7 +132,7 @@
       type: 'game', wx: 6150, elevBase: 120, offset: 0.8, collected: false, color: '#ff6b9d',
       title: 'Parasozhyt', tag: 'Game Jam', period: 'Futuregames · 2025',
       itchio: 'https://gamekernel.itch.io/parasozhyt',
-      github: 'https://github.com/ahmedafifiabodu/FutureGameJam',
+      github: 'https://github.com/ahmedafifiabdou/FutureGameJam',
       coverImg: 'https://img.itch.zone/aW1nLzIzNzU3OTkwLmpwZw==/original/nfW7g5.jpg',
       desc: 'Fast-paced body-hopping shooter — survive by constantly switching hosts before they die. A jam entry at Futuregames.',
     },
@@ -197,7 +197,7 @@
       title: 'Clan System', tag: 'Open Source · MIT', period: 'Released Aug 2026',
       coverImg: 'assets/covers/clan-system.png',
       links: [
-        { label: '⬡ GitHub', href: 'https://github.com/ahmedafifiabodu/Clan-System', cls: 'jm-link-gh' },
+        { label: '⬡ GitHub', href: 'https://github.com/ahmedafifiabdou/Clan-System', cls: 'jm-link-gh' },
       ],
       desc: 'Server-authoritative clan, chat and voice system for Unity 6 on Unity Gaming Services. Cloud Code owns every mutation — roles, invites, moderation, leaderboards and Vivox voice — shipped as a UPM package with Play Mode tests run against the live backend.',
     },
@@ -206,8 +206,8 @@
       title: 'NEON COIL', tag: 'Open Source · MIT', period: 'Released Aug 2026',
       coverImg: 'assets/covers/neon-coil-cover.png',
       links: [
-        { label: '⌥ Code', href: 'https://github.com/ahmedafifiabodu/SnakeGame', cls: 'jm-link-gh' },
-        { label: '⬇ v0.3.0', href: 'https://github.com/ahmedafifiabodu/SnakeGame/releases/tag/v0.3.0', cls: 'jm-link-gh' },
+        { label: '⌥ Code', href: 'https://github.com/ahmedafifiabdou/SnakeGame', cls: 'jm-link-gh' },
+        { label: '⬇ v0.3.0', href: 'https://github.com/ahmedafifiabdou/SnakeGame/releases/tag/v0.3.0', cls: 'jm-link-gh' },
       ],
       desc: 'Arcade snake in C++20 on SFML 3 — procedurally generated levels, five snake types with real abilities, and up to 4-player networked multiplayer with client-side prediction so turns never feel late.',
     },
@@ -550,7 +550,7 @@
         <div class="jm-links">
           <a href="mailto:aafifi1988@icloud.com" class="jm-link jm-link-itch">✉ Email</a>
           <a href="https://www.linkedin.com/in/ahmedafifiabdou/" target="_blank" rel="noopener" class="jm-link jm-link-steam">🔗 LinkedIn</a>
-          <a href="https://github.com/ahmedafifiabodu" target="_blank" rel="noopener" class="jm-link jm-link-gh">⬡ GitHub</a>
+          <a href="https://github.com/ahmedafifiabdou" target="_blank" rel="noopener" class="jm-link jm-link-gh">⬡ GitHub</a>
           <button type="button" class="jm-link jm-link-itch" data-exit-to="#contact">📝 Open contact form</button>
         </div>
       </div>`;
