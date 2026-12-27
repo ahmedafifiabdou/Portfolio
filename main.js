@@ -515,7 +515,13 @@ document.querySelectorAll('a[href^="cv/"][href$=".html"]').forEach((link) => {
     e.preventDefault();
     link.dataset.pdfBusy = '1';
     const href = link.getAttribute('href');
-    const filename = href.split('/').pop().replace('.html', '.pdf');
+    const names = {
+      'game-cv.html': 'Ahmed-Afifi-Game-Programmer-CV.pdf',
+      'it-cv.html': 'Ahmed-Afifi-IT-CV.pdf',
+      'full-cv.html': 'Ahmed-Afifi-CV.pdf',
+    };
+    const page = href.split('/').pop();
+    const filename = names[page] || page.replace('.html', '.pdf');
     const popup = window.open('', '_blank');
     downloadCvPdf(href, filename)
       .catch((err) => console.error('CV PDF download failed:', err))
